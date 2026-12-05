@@ -125,7 +125,7 @@ This is a rough direction, not a promise, and it will change. I will keep this l
 
 - In format 1 packs, glass and water render as translucent rather than refractive. From 2.4.0, format 2 packs can use SuperDecor's own glass, water, ice and flame materials.
 - A format 1 pack's placement and interaction sounds stay silent. Sounds play from 2.4.0 in format 2 packs.
-- Removing SuperDecor while decor is still placed makes the game stop loading your furniture at the first decor item. Box up or sell your decor before you remove the mod.
+- Removing SuperDecor while decor is still placed makes the game stop loading your furniture at the first decor item. Your save keeps that furniture, and it all comes back when you put SuperDecor back. To remove the mod for good, box up or sell your decor first.
 - Objects don't move with you as you WASD in precision mode
 - Some mods break the highlighting system
 
