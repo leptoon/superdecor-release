@@ -4,9 +4,11 @@ This is the path most people will take, you have a 3D model and want it to appea
 a purchasable, placeable decoration, without writing any C#, installing Unity, or installing the .NET SDK. If
 you can export a `.glb` (or even just an `.fbx` or `.obj`), you can make a pack.
 
-If you need custom in-game behavior (a toggle, particles, scripted logic), see [Code packs](CODE_PACKS.md)
-instead. Everything else, including meshes, materials, textures, placement rules, price, and animation, is
-data, and data packs cover it.
+If you need scripted behavior of your own, see [Code packs](CODE_PACKS.md) instead. Everything else is
+data, and data packs cover it: meshes, materials, textures, placement rules, price, and animation, and from
+SuperDecor 2.4.0 also real lights, glowing bulbs with patterns, sounds, particles, actions the player can
+run (switch the lights, play music, shake a snow globe), light strings, and wall, ceiling and table
+placement. See [What format 2 adds](#what-format-2-adds).
 
 ## The idea: a pack is data, not a program
 
@@ -42,12 +44,17 @@ install, no account, nothing leaves your machine.
 6. If your model is **animated**, enable **autoplay** and select the clip in the Animation section. (The
    section only appears when your file actually contains an animation. If it is missing, your export
    dropped the clip; see [Asset tips](#asset-tips).)
-7. Click **Export data pack**. You get a `<packId>.zip`. Drop it into
+7. Optional, for SuperDecor 2.4.0 and later: the **Lights** tab sets when the model's lights are on and
+   makes its bulbs glow in patterns; the **Effects** tab adds particles, sounds, actions, a light timer and
+   day states; the **Strings** tab makes an item a light-string kit and holds the pack's string styles;
+   **Placement** has the wall, ceiling and table surfaces; **Basics** groups items as Shop variants.
+8. Click **Export data pack**. You get a `<packId>.zip`. Drop it into
    `<game>/BepInEx/plugins/SuperDecor/Packs/`.
 
 The generator can author every supported manifest field, including material tints, sounds, scaling, pack
-dependencies, and a custom base reference. For the full field list, see the
-[API reference](API_REFERENCE.md#manifest-schema).
+dependencies, and a custom base reference. It marks the pack as format 2 only when you use a 2.4.0
+feature, so a simple pack keeps loading on older SuperDecor versions. For the full field list, see the
+[pack format reference](MANIFEST_FORMAT.md).
 
 ## The two names you can never change
 
@@ -105,12 +112,46 @@ skeletal rigs (a fish that bends as it swims).
 Optional. If you skip it, the generator renders one. For a hand-made icon, supply a square PNG (128 by 128
 or 256 by 256) of your model on a clean background.
 
+## What format 2 adds
+
+SuperDecor 2.4.0 reads a second manifest format. A pack that uses any of the features below sets
+`"formatVersion": 2` and `"minSuperDecorVersion": "2.4.0"`. Players then need SuperDecor 2.4.0 or later:
+an older version skips the pack and names it in `BepInEx/LogOutput.log`. Packs in format 1 keep loading as
+before. Everything is in the [pack format reference](MANIFEST_FORMAT.md); this is the short version.
+
+- **Lights.** Point and spot lights in your `.glb` become real lights in the game. In Blender, export with
+  Lighting Mode set to Standard, so the brightness in the file is in candela. Keep string and small lights
+  at a range of 2 m or less, and ship them without shadows.
+- **Bulbs.** A mesh named `bulbs.<group>` (for example `bulbs.tree`) is a group of bulbs that glow and can
+  run a pattern: steady, twinkle, chase, fade and others. Groups can add soft halos and real lights.
+- **Particles.** An empty named `fx.<name>` marks where snow, smoke, sparkles or embers start.
+- **Sounds.** `.ogg` or `.wav` files for placing the item, using it, music and loops.
+- **Actions.** Up to three things the player can do with the item, picked from a fixed list (switch lights,
+  change pattern, play or stop music, wind up, shake, start or stop, switch all decor lights). SuperDecor
+  shows the prompt in the player's language, so you write no prompt text.
+- **Day state.** Parts named `state.<n>` change with the game day, like the doors of an advent calendar.
+- **Light strings.** A style says what a string looks like (bulbs on a wire, garland or icicles); a kit
+  item says which style it lays and how long the string can be. Players lay it as a drape or a spiral, or a
+  roofline kit outlines the whole store.
+- **Surfaces.** An item can hang on a wall, hang from the ceiling, or stand on a table top.
+- **Shop variants.** Items of one pack with the same `shop.variantGroup` show as one card in the Shop.
+- **Glass, water, ice and flame.** Materials with these names (or the settings in the reference) get
+  SuperDecor's own shaders.
+
+Keep your `.glb` as Blender exported it. The generator ships an uploaded `.glb` byte for byte, but it has
+to convert a `.gltf`, `.fbx` or `.obj`, and the conversion removes the dots from node names, so
+`bulbs.tree` would become `bulbstree` and SuperDecor would not find the group.
+
+SuperDecor 2.4.0 also reads every `.glb` material in full, whatever the pack's format: metal-roughness,
+normal, occlusion and emissive maps, transparency and two-sided faces. A model that kept its metal amount in
+a texture with the metallic factor at 1 no longer renders as dark solid metal.
+
 ## Authoring a pack by hand (optional)
 
 You do not have to use the generator. With a text editor and a `.glb` exporter you can write the
 `manifest.json` yourself, drop your model under `models/`, add an optional icon under `icons/`, and zip
 the folder. That is exactly what the generator produces. The full schema is in the
-[API reference](API_REFERENCE.md#manifest-schema).
+[pack format reference](MANIFEST_FORMAT.md).
 
 ## Install and test
 
@@ -119,7 +160,9 @@ the folder. That is exactly what the generator produces. The full schema is in t
 2. Launch the game. Open the in-game computer, open the **SuperDecor Shop**, locate your item, purchase it, and place it.
 3. If an item does not appear, the most common causes are a malformed `manifest.json`, a `model` path
    that does not match the file on disk, or a duplicate `internalName` within the pack. Check
-   `BepInEx/LogOutput.log` for registration warnings.
+   `BepInEx/LogOutput.log` for registration warnings. In a format 2 pack the log also lists fields it does
+   not know (usually a typo) and anything it had to cut back to a limit, such as too many bulbs on one
+   string.
 
 ## Versioning safely
 
@@ -127,3 +170,4 @@ the folder. That is exactly what the generator produces. The full schema is in t
   placement settings, lighting, sounds, and the pack `version`.
 - **Never change after release:** `packId` and any item's `internalName`. These set the permanent IDs.
 - Bump `version` on every release so players can tell builds apart.
+- Moving a pack to format 2 means players need SuperDecor 2.4.0 or later. Say so on your pack's page.

@@ -1,9 +1,11 @@
 # Code packs (custom C#)
 
 A code pack is a BepInEx plugin that registers decor from C#. Reach for it only when you need behavior a
-data pack cannot express: a toggle, particles, scripted logic, a response to the player. For everything
-else (meshes, materials, textures, placement, price, and animation) prefer a no-code data pack. See
-[Creating packs](CREATING_PACKS.md).
+data pack cannot express: scripted logic of your own, or a response to the player beyond the built-in
+actions. For everything else prefer a no-code data pack: meshes, materials, textures, placement, price and
+animation, and from SuperDecor 2.4.0 also real lights, bulb patterns, particles, sounds, light strings and
+up to three actions per item (switch lights, change pattern, play music, wind up, shake, start or stop).
+See [Creating packs](CREATING_PACKS.md).
 
 A code pack registers items through the same `DecorExpansionAPI` and gets the same permanent IDs as a data
 pack, so a pack can start as a data pack and graduate to a code pack later, keeping its `packId` and
@@ -11,9 +13,15 @@ pack, so a pack can start as a data pack and graduate to a code pack later, keep
 
 ## When you need a code pack
 
-- An item with a light, a particle effect, sound, or physics you drive yourself.
-- An item that reacts to the player (a toggle, a proximity effect).
-- Any per-item logic beyond the built-in move, rotate, height adjust, and box-up.
+- An item with a light, a particle effect, sound, or physics you drive yourself, beyond what the 2.4.0
+  manifest fields do.
+- An item that reacts to the player in its own way (a proximity effect, a mini-game).
+- Any per-item logic beyond the built-in move, rotate, height adjust, box-up and the 2.4.0 actions.
+
+A code pack can also use every 2.4.0 feature without writing the behavior: set the new `DecorItemData`
+properties (lights, bulb groups, particles, sound clips, actions and the rest) and SuperDecor runs them, as
+it does for a data pack. They are listed in the [API reference](API_REFERENCE.md#decoritemdata). Set
+`PlaySounds = true` on an item whose sounds should play.
 
 If your only goal is a moving prop (a spinning sign, a fan, swimming fish), that is **animation, which is
 data**, not code. Ship it as an animated `.glb` in a data pack.

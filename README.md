@@ -4,7 +4,7 @@
 
 **SuperDecor** is a decoration framework for **Supermarket Simulator**. It gives players and creators the tools to build the store they want, turning the game into a creative sandbox with a public API for expansion content.
 
-Items can be simple static props, animated decor like a spinning sign or a working clock, or interactive pieces that respond to the player. It's compatible with the IL2CPP version of the game.
+Items can be simple static props, animated decor like a spinning sign or a working clock, lit decor with real lights and twinkling bulbs, light strings you lay yourself, or interactive pieces that respond to the player. It's compatible with the IL2CPP version of the game.
 
 This repo is mostly for creators who want to make expansion content for SuperDecor. My goal is to make it as easy as possible for anyone to create their own SuperDecor packs for release on Nexus or for personal use.
 
@@ -26,8 +26,9 @@ There are two ways to build a pack, and both register the same items with the sa
   drop in a `.glb` / `.gltf` / `.fbx` / `.obj` model (static or animated), fill in a name, price, and
   category, and export a `<packId>.zip`. Drop that into `<game>/BepInEx/plugins/SuperDecor/Packs/`. No Unity, no .NET, nothing
   to compile. See [Creating packs](docs/CREATING_PACKS.md).
-- **With C# (for custom behavior).** When an item needs a light, particles, or logic that reacts to the
-  player, write a small code pack. See [Code packs](docs/CODE_PACKS.md).
+- **With C# (for custom behavior).** When an item needs logic of its own, write a small code pack. Lights,
+  particles, sounds and simple actions don't need code from SuperDecor 2.4.0: they are manifest fields. See
+  [Code packs](docs/CODE_PACKS.md).
 
 Item IDs are derived deterministically from `packId` and each item's `internalName`, so a player's
 placements survive reinstalls and updates. The caveat: renaming a `packId` or an item re-IDs it and
@@ -39,13 +40,15 @@ breaks existing saves, so treat those names as permanent once a pack is released
 - [In-game features](docs/FEATURES.md): what the mod does and the keybinds.
 - [Creating packs](docs/CREATING_PACKS.md): the no-code path, the generator, and asset prep.
 - [Code packs](docs/CODE_PACKS.md): building a C# pack, the spawn hook, and a complete example.
+- [Pack format reference](docs/MANIFEST_FORMAT.md): every `manifest.json` field and `.glb` naming rule, formats 1 and 2.
 - [API reference](docs/API_REFERENCE.md): the manifest schema, the C# API, and the deterministic-ID rules.
 
 ## What it does in-game
 
 - Purchase decor from the built-in **SuperDecor Shop**, which presents every installed item by category. (Expansion decor is kept off the vanilla Furnitures page by default; a config option restores it there.)
 - Refine placement with two editing modes: **Decor Edit Mode** (select, reposition, nudge, rotate, swap) and **Precision Mode** (on-screen move/rotate/scale gizmos, a numeric panel, undo/redo, and a free-fly camera).
-- Animated decor moves on its own; interactive decor from code packs responds to the player; and physics decor can be bumped and rolled around the store.
+- Animated decor moves on its own; physics decor can be bumped and rolled around the store.
+- From 2.4.0: real lights and glowing bulbs with patterns, music and sounds, snow, smoke and sparkle effects, items you use with a click or the number keys, light strings you drape or wind round a tree, a roofline that outlines the store, decor for walls, ceilings and tables, and variants grouped in the Shop.
 - Add more decor by installing expansion packs.
 
 Full details and the keybinds are in [In-game features](docs/FEATURES.md).
@@ -72,7 +75,7 @@ Shop automatically.
 ## FAQ
 
 **Do I need to code or use Unity to make decor?**
-No. The Expansion Pack Generator is a browser tool with no code and nothing to install. You only need C# (a code pack) if you want custom behavior such as a light or particles.
+No. The Expansion Pack Generator is a browser tool with no code and nothing to install. You only need C# (a code pack) for behavior of your own that the manifest doesn't cover. Lights, particles, sounds and simple actions are manifest fields from SuperDecor 2.4.0.
 
 **Where do expansion packs go?**
 Drop a pack's `.zip` into `<game>/BepInEx/plugins/SuperDecor/Packs/`. No extraction is needed. It then appears in the SuperDecor Shop.
@@ -102,7 +105,7 @@ Yes, except for `packId` and each item's `internalName`. Those set the permanent
 Check the SuperDecor Shop first; that is where expansion decor appears. Then confirm the base mod loaded, the pack is in the Packs folder, the model path matches the file on disk, and each `internalName` is unique within the pack. `BepInEx/LogOutput.log` records registration warnings. See [Creating packs](docs/CREATING_PACKS.md) for more.
 
 **Does it affect performance?**
-Decor items are just meshes and materials. Keep models reasonable (a few thousand triangles and modest textures), and a normal amount of decor has little impact.
+Decor items are just meshes and materials. Keep models reasonable (a few thousand triangles and modest textures), and a normal amount of decor has little impact. Decor lights are real lights, so SuperDecor limits how many are on at once (96 by default). If a store full of lights runs slowly, set `Max Active Lights` lower in the config file; 64 suits slower machines.
 
 ## Planned updates
 
@@ -110,7 +113,6 @@ This is a rough direction, not a promise, and it will change. I will keep this l
 
 - First-party decor packs.
 - Inter-mod compatibility hardening
-- In-game playback of scripted sounds (packs can already define them).
 - Animated textures (scrolling and flipbook materials).
 - Co-op testing and support. SuperDecor is built for singleplayer today.
 - Snap grid (game devs are working on this, waiting for them)
@@ -121,8 +123,8 @@ This is a rough direction, not a promise, and it will change. I will keep this l
 
 ## Known issues
 
-- Glass and water render as translucent rather than refractive. This is a limit of the runtime renderer, not a problem with your model.
-- Placement and interaction sounds that a pack defines are read but do not play yet (see Planned updates).
+- In format 1 packs, glass and water render as translucent rather than refractive. From 2.4.0, format 2 packs can use SuperDecor's own glass, water, ice and flame materials.
+- A format 1 pack's placement and interaction sounds stay silent. Sounds play from 2.4.0 in format 2 packs.
 - Objects don't move with you as you WASD in precision mode
 - Some mods break the highlighting system
 
