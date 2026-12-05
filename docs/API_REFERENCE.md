@@ -122,7 +122,8 @@ are in the [pack format reference](MANIFEST_FORMAT.md), which is also the full r
 
 > **Collision is automatic.** The framework builds a collider from your model's geometry, with the
 > visual scale baked in, so players cannot walk through your item. You only set `collision.mode` if you
-> want a different shape. Beginners can ignore the collision, scaling, and clipping fields entirely.
+> want a different shape: an arch the player walks through needs `"meshExact"`, because the default
+> convex collider fills its opening. Beginners can ignore the collision, scaling, and clipping fields entirely.
 
 ### Animation
 
