@@ -818,7 +818,7 @@ need no manifest entry.
 
 | Preset | Looks like | Space | Most live particles per emitter |
 |---|---|---|---|
-| `flurry` | Snowflakes drifting in the `volume` box | Moves with the item | 300 |
+| `flurry` | Snowflakes drifting down in the `volume` box. None leaves it: flakes start in its upper half and fall at most half its height, and drift sideways at most a quarter of its narrower side, starting that far in from each side. The box and the flakes turn and scale with the item; a flat box (1 cm or less) holds no fall, and its flakes fall below it | Moves with the item | 300 |
 | `smoke` | Rising puffs (the train's chimney) | Stays in the world | 80 |
 | `sparkle` | Short glints around the node | Moves with the item | 60 |
 | `embers` | Rising glowing sparks (the fireplace) | Stays in the world | 60 |
@@ -898,7 +898,7 @@ fixed list and packs do not write prompt text.
 | `toggleLights` | Switch lights | Turns the item's lights, bulbs and halos off or back on. Saved with the item |
 | `nextPattern` | Change pattern | Steps each group (or `group`) to the next entry of its `patterns`. On a string kit it steps the built string through its style's `patterns` (its group is `string`). Saved with the item |
 | `toggleMusic` | Play / stop music | Starts or stops `sound`; on a show controller, the show. The music follows its clip's `loop`: with `true` it repeats until the next press stops it; with `false` it plays once, and the next press starts it again |
-| `windUp` | Wind up | Plays `clip` once and `sound` once, together (a music box) |
+| `windUp` | Wind up | Plays `clip` once and `sound` once, together (a music box). A press while its clip or its sound still plays does nothing: it runs until it winds down (also when `toggleMusic` plays the same sound) |
 | `shake` | Shake | Plays `clip` once and fires the `particles` burst (a snow globe) |
 | `toggleRun` | Start / stop | Starts or stops `clip` looping, with `sound` looping and `running` particles (a toy train). The sound loops while the item runs, whatever its clip's `loop` |
 | `masterLights` | Switch all decor lights | Turns the master switch for all decor lights that follow it. Saved with the store |
