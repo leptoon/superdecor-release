@@ -21,7 +21,10 @@ pack, so a pack can start as a data pack and graduate to a code pack later, keep
 A code pack can also use every 2.4.0 feature without writing the behavior: set the new `DecorItemData`
 properties (lights, bulb groups, particles, sound clips, actions and the rest) and SuperDecor runs them, as
 it does for a data pack. They are listed in the [API reference](API_REFERENCE.md#decoritemdata). Set
-`PlaySounds = true` on an item whose sounds should play.
+`PlaySounds = true` on an item whose sounds should play. An item that sets any of them loads its model as a
+format 2 data pack item does: its own lights, its `bulbs.`, `state.` and `fx.` nodes and the special
+materials. A value equal to the default does not count, so an item that wants only its model's lights at their
+default settings gives one light setting a value of its own (for example `Lights.Priority = 60`).
 
 If your only goal is a moving prop (a spinning sign, a fan, swimming fish), that is **animation, which is
 data**, not code. Ship it as an animated `.glb` in a data pack.
