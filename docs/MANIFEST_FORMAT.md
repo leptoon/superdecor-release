@@ -904,6 +904,10 @@ fixed list and packs do not write prompt text.
 | `toggleRun` | Start / stop | Starts or stops `clip` looping, with `sound` looping and `running` particles (a toy train). The sound loops while the item runs, whatever its clip's `loop` |
 | `masterLights` | Switch all decor lights | Turns the master switch for all decor lights that follow it. Saved with the store |
 
+A clip an action or a day state plays wins over the idle clip (`animation.clip`) on every node property both of them
+move, while it plays and while it holds its pose afterwards, so an idle loop does not undo a wind-up or an open door.
+Between two such clips, the one playing wins, and of two holding their poses, the one played last.
+
 ### How the player runs an action
 
 An item lists up to three actions, numbered 1 to 3 in the order of `interaction.actions`. This scheme is frozen for
@@ -1052,7 +1056,7 @@ string in the tool.
 | `bulbAim` | string | `"down"` | `down`, `up`, `alternate` | Which way bulbs point from the wire: `down` hangs them below it, `up` stands them above it, `alternate` gives bulb 0 down, bulb 1 up, and so on ("Axes" below) |
 | `bulbColors` | colour[] | `["#FFD2A0FF"]` | 1 to 8 | Warm white by default |
 | `colorOrder` | string | `"repeat"` | `repeat`, `random` | `random` uses a fixed seed per string, so it looks the same after loading |
-| `spacing` | float | `0.30` | 0.05 to 2 | Metres between bulbs (C9 and C7 about 0.30, minis about 0.10) |
+| `spacing` | float | `0.30` | 0.05 to 2 | Metres between bulbs (C9 and C7 about 0.30, minis about 0.10). Not used by an `icicle` style, whose bulbs follow `icicle.dropSpacing` and `icicle.bulbSpacing` |
 | `wire.diameter` | float | `0.006` | 0 to 0.05 | 0 for no wire |
 | `wire.color` | colour | `#1E3A1EFF` | | Green; white sets use white |
 | `segmentModel` | string | required for `segments` | | One segment `.glb`: origin on the wire's centre line at the segment's start, running along Blender +Y to `(0, segmentLength, 0)`, Blender +Z its up ("Axes" below). Lights, named nodes and animation inside it are ignored |
