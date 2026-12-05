@@ -1037,6 +1037,11 @@ which the player sets anchor points; SuperDecor builds the string between them (
 bulbs at the style's spacing, and saves it with the store. Anchors can be set on any surface the player aims at,
 including the fronts of shelves and checkouts, so tinsel along fixtures is a drape. Undo works as for other decor edits.
 
+Anchors are positions in the store, not attached to what they were set on: a string laid along a shelf front stays
+where it was built when that shelf moves, and a spiral keeps its cone when its tree moves. Moving a kit's handle, in
+Decor Edit Mode or Precision Mode, moves only the handle; picking the handle up and putting it down again reopens its
+string in the tool.
+
 ### Pack `stringStyles[]` element
 
 | Field | Type | Default | Range | Notes |
