@@ -116,4 +116,4 @@ To create your own, see [Creating packs](CREATING_PACKS.md) (no code) and [Code 
 
 ## Save compatibility
 
-Each decor item carries a permanent in-game ID derived from its pack and item names, so the decor you place persists across reinstalls and game updates. What SuperDecor adds to a store (placements, light strings, switched-off lights, patterns, the timer in charge) is kept in its own file next to the game's save, and the game's save file itself is never changed. See [Save-safe naming](API_REFERENCE.md#deterministic-ids) in the API reference for the details that matter to pack authors.
+Each decor item carries a permanent in-game ID derived from its pack and item names, so the decor you place persists across reinstalls and game updates. What SuperDecor adds on top of the game's own furniture data (light strings, switched-off lights, patterns, the timer in charge, an advent calendar's day) is kept in its own file next to the game's save. See [Save-safe naming](API_REFERENCE.md#deterministic-ids) in the API reference for the details that matter to pack authors.
