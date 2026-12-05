@@ -1321,9 +1321,10 @@ For Blender 5.3's glTF exporter:
 What happens over a limit, and who says so:
 
 - **Bulb groups, particle emitters, sound clips and actions** beyond the limit are dropped in list order, and every
-  number outside its range is clamped, when the item is registered (`DecorItemData.Validate`). This logs nothing: keep
-  within the limits and ranges, because the log will not tell you.
-- **`dayState.max`** above 31 is clamped to 31, also without a message.
+  number outside its range is clamped, when the item is registered (`DecorItemData.Validate`). From SuperDecor 2.4.0 the
+  log names each one: one warning for the parts dropped over a limit, and one for each clamped value with the value
+  written and the value used (a code pack's items as `[ExpansionAPI]` warnings that name the item and the field).
+- **`dayState.max`** above 31 is clamped to 31, with the same warning.
 - **Bulbs per group and real lights per item** depend on the model, so they are applied when the model loads: the
   parts beyond the limit are dropped with one warning per item and limit.
 - **Light strings** have their own caps and thin evenly, with one warning per string (section 14, "Caps per string").
