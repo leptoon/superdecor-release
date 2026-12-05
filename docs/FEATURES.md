@@ -17,7 +17,7 @@ SuperDecor lets you purchase and place decorative items throughout your store. T
 
 Expansion decor is purchased through the **SuperDecor Shop**, a browsing overlay you open from the in-game market computer. It presents every installed item, organized by category, with a detail panel for the current selection, and it adds your choices to the cart and checks out through the game's standard purchase flow. The Shop reads whatever packs you have installed, so newly added packs appear without any configuration.
 
-By default, expansion decor is kept off the vanilla Furnitures page, so the Shop is its single, uncluttered home. If you would rather browse it alongside the stock furniture as well, set `HideExpansionFromVanillaPage` to `false` in the `[SuperDecorShop]` section of the config file.
+By default, expansion decor is kept off the vanilla Furnitures page, so the Shop is its single, uncluttered home. If you would rather browse it alongside the stock furniture as well, set `Show Decor Only In SuperDecor Shop` to `false` in the `[SuperDecor Shop]` section of the config file.
 
 ## Placing and editing decor
 

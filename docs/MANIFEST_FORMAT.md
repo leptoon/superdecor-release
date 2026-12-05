@@ -111,7 +111,9 @@ loads as it did on 2.3.1. The exact lines are in the policy below.
 | 2.4.0 and later | Loads. Looks the same except for the full materials (the dark-metal fix included) and a working `receiveShadows` (policy 3). Its sounds stay silent and its `.glb` lights and named nodes are ignored, as on 2.3.1 | Loads when `minSuperDecorVersion` is not newer than the running SuperDecor; otherwise not loaded, with the warning of policy 2 |
 
 Earlier 2.x versions were not checked. Pack pages should say "Needs SuperDecor 2.4.0 or newer". Placed items from a
-format 2 pack in a save opened on 2.3.1 do not show there *(inferred)*.
+format 2 pack in a save opened on 2.3.1 do not show: 2.3.1 skips them with one warning (`Reload: skipped <n> saved decor
+item(s) whose pack is no longer registered`) and loads the rest of the store. Nothing is written until the player
+saves, and a save made on 2.3.1 then drops those items.
 
 ---
 
@@ -273,7 +275,8 @@ see-through and shadow receiving against that list, after the overrides. A mater
 example an occlusion map with no normal, metal or emissive map, or a see-through material with a normal map and no metal
 map, is drawn with SuperDecor's Lit shader from the shader bundle instead, with the same maps and settings, so every map
 shows. Every other material keeps the game's Lit shader. Pack authors need do nothing. Without the shader bundle such a
-material stays on the game's Lit shader and can lose a map or draw wrongly *(the switch is not yet seen in game)*.
+material stays on the game's Lit shader and can lose a map or draw wrongly *(the switch seen in game on High, Medium
+and Low)*.
 
 ### Special materials (format 2)
 
