@@ -203,7 +203,7 @@ These fields are valid in both formats and keep their meaning in format 2.
 | `transform.offset` | vector | `[0,0,0]` | Metres |
 | `transform.rotation` | vector | `[0,0,0]` | Degrees |
 | `placement.tags` | string[] | `["Floor","Ground"]` | Passed to the game's own placing tags. For walls, ceilings and tables use `placement.surface` (section 13) |
-| `placement.isWalkable` | bool | `false` | `true`: the player walks through the item and other decor can still stand on it. With `collision.mode` `meshExact` it falls back to a convex collider |
+| `placement.isWalkable` | bool | `false` | `true`: the player walks through the item and other decor can still stand on it, and shoppers and passers-by walk over it. With `collision.mode` `meshExact` it falls back to a convex collider. `false`: from SuperDecor 2.4.0 shoppers and passers-by walk around the item's collision bounds (an item under 0.1 m tall, such as a rug, is walked over either way) |
 | `placement.allowClipping` | bool | `false` | `false`: placing over another object is refused, with no red tint. `true`: always allowed |
 | `collision.mode` | string | `"convexMesh"` | `convexMesh`, `box` (best for thin items) or `meshExact` |
 | `scaling.allowed` | bool | `true` | Whether Precision Mode may resize the item |
