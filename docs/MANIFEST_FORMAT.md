@@ -259,7 +259,7 @@ rendered as dark solid metal. That is fixed. Packs that worked around it with an
 | `alphaMode` `OPAQUE` | Solid |
 | `alphaMode` `MASK` with `alphaCutoff` (default 0.5) | Cut-out: pine needles, tinsel, holly |
 | `alphaMode` `BLEND` | See-through. Drawn after the solid scene. In the light studies, glass baubles, a snow globe and an ice block looked the same with 16 to 160 real lights in view, on High and Low (judged from photos) |
-| `doubleSided` | Both faces drawn |
+| `doubleSided` | Both faces drawn, each lit from its own side (with SuperDecor's shader bundle; without it the back faces of glossy materials look pale) |
 | Sampler `wrapS`, `wrapT` | `REPEAT`, `CLAMP_TO_EDGE`, `MIRRORED_REPEAT` |
 | Sampler filters | Honoured; mipmaps are always built, and textures are compressed when they load |
 | `COLOR_0` | Multiplied into the base colour (needle and bulb variation) |
@@ -638,7 +638,7 @@ lantern's paper): anything that should glow only when the lights are on goes int
 | `emission` | float | `1.0` | 0 to 100 | Multiplies the bulb material's glow |
 | `channels` | int | `1` | 1 to 8 | Colour circuits, for `channelBlink` and `colorCycle` |
 | `channel` | int | none | 0 to 7 | The circuit of every bulb in the group, for one group per colour |
-| `colors` | colour[] | none | up to 8 | Palette for `colorCycle`; absent: the bulbs keep their own colours |
+| `colors` | colour[] | none | up to 8 | Palette for `colorCycle`; absent, and under every other pattern, the bulbs keep their own colours |
 | `period` | int | `4` | 2 to 64 | For `chase`: bulbs per repeat |
 | `cue` | string | `""` | | Track name in a light show (section 8); empty: the track named by the group's `id` |
 | `lightsEvery` | int | `0` | 0 to 400 | One real light per this many bulbs; 0 for none |
@@ -896,7 +896,7 @@ fixed list and packs do not write prompt text.
 | Action | Prompt (English) | What it does |
 |---|---|---|
 | `toggleLights` | Switch lights | Turns the item's lights, bulbs and halos off or back on. Saved with the item |
-| `nextPattern` | Change pattern | Steps each group (or `group`) to the next entry of its `patterns`. Saved with the item |
+| `nextPattern` | Change pattern | Steps each group (or `group`) to the next entry of its `patterns`. On a string kit it steps the built string through its style's `patterns` (its group is `string`). Saved with the item |
 | `toggleMusic` | Play / stop music | Starts or stops `sound`; on a show controller, the show. The music follows its clip's `loop`: with `true` it repeats until the next press stops it; with `false` it plays once, and the next press starts it again |
 | `windUp` | Wind up | Plays `clip` once and `sound` once, together (a music box) |
 | `shake` | Shake | Plays `clip` once and fires the `particles` burst (a snow globe) |
@@ -1088,7 +1088,8 @@ including the fronts of shelves and checkouts, so tinsel along fixtures is a dra
     instead and the log says so.
 
 The kit item's own `model` is its look in the Shop and in its box. Its `lights` block (schedule, priority, shadows) and
-`showChannel` apply to the built string.
+`showChannel` apply to the built string. A `nextPattern` action on the kit (section 11) steps the built string through
+its style's `patterns`; the choice is saved with the string and kept when a roofline is fitted again.
 
 ### Axes: bulbs and segments
 
