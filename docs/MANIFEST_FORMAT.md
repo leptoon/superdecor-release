@@ -237,9 +237,10 @@ separate box-size field. The generator can offer friendly box-size choices, but 
 
 ### How packs are found
 
-SuperDecor reads `BepInEx/plugins/SuperDecor/Packs/<packId>/manifest.json` folders and `<packId>.zip` archives (zips are
-extracted next to themselves; deleting the zip removes the pack). For each pack it registers the pack first, then each
-item.
+SuperDecor 2.4.0 reads pack folders only: each folder directly in `BepInEx/plugins/SuperDecor/Packs/` with a
+`manifest.json` at its top (`Packs/<packId>/manifest.json`), in name order. A `.zip` is not read: extract it into its own
+folder; the log names each zip it finds. To remove a pack, delete its folder. (SuperDecor 2.3.1 and older also read
+`<packId>.zip` archives, unpacking each next to itself.) For each pack it registers the pack first, then each item.
 
 ---
 

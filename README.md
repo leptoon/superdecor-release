@@ -10,7 +10,7 @@ This repo is mostly for creators who want to make expansion content for SuperDec
 
 | What | Where |
 |---|---|
-| **Expansion Pack Generator**, turn a 3D model into a drop-in decor pack with no code | **[SuperDecor Expansion Pack Generator](https://leptoon.github.io/superdecor-release/)** |
+| **Expansion Pack Generator**, turn a 3D model into a decor pack with no code | **[SuperDecor Expansion Pack Generator](https://leptoon.github.io/superdecor-release/)** |
 | **SuperDecor mod**, downloadable builds | [Nexus Mods](https://www.nexusmods.com/supermarketsimulator/mods/1225) |
 | **First-party decor content**, official packs by Leptoon (none yet) | [`packs/`](packs/) and [Releases](https://github.com/leptoon/superdecor-release/releases) |
 
@@ -24,8 +24,8 @@ There are two ways to build a pack, and both register the same items with the sa
 
 - **No code (the common case).** Open the [Expansion Pack Generator](https://leptoon.github.io/superdecor-release/),
   drop in a `.glb` / `.gltf` / `.fbx` / `.obj` model (static or animated), fill in a name, price, and
-  category, and export a `<packId>.zip`. Drop that into `<game>/BepInEx/plugins/SuperDecor/Packs/`. No Unity, no .NET, nothing
-  to compile. See [Creating packs](docs/CREATING_PACKS.md).
+  category, and export a `<packId>.zip`. Extract it into its own folder in `<game>/BepInEx/plugins/SuperDecor/Packs/`. No
+  Unity, no .NET, nothing to compile. See [Creating packs](docs/CREATING_PACKS.md).
 - **With C# (for custom behavior).** When an item needs logic of its own, write a small code pack. Lights,
   particles, sounds and simple actions don't need code from SuperDecor 2.4.0: they are manifest fields. See
   [Code packs](docs/CODE_PACKS.md).
@@ -68,9 +68,11 @@ Full details and the keybinds are in [In-game features](docs/FEATURES.md).
 
 ### Add expansion packs
 
-Drop a pack's `.zip` straight into `<game>/BepInEx/plugins/SuperDecor/Packs/`. No extraction is needed: the
-mod reads both `.zip` archives and unpacked `<packId>/` folders. Installed packs appear in the SuperDecor
-Shop automatically.
+Extract a pack's `.zip` into its own folder in `<game>/BepInEx/plugins/SuperDecor/Packs/`, so that the
+pack's `manifest.json` ends up at `Packs/<packId>/manifest.json`. On Windows, put the zip in `Packs`,
+right-click it, choose Extract All and keep the suggested folder. SuperDecor loads pack folders only, so a
+`.zip` left in `Packs` is not read. Installed packs appear in the SuperDecor Shop automatically. To remove a
+pack, delete its folder.
 
 ## FAQ
 
@@ -78,7 +80,7 @@ Shop automatically.
 No. The Expansion Pack Generator is a browser tool with no code and nothing to install. You only need C# (a code pack) for behavior of your own that the manifest doesn't cover. Lights, particles, sounds and simple actions are manifest fields from SuperDecor 2.4.0.
 
 **Where do expansion packs go?**
-Drop a pack's `.zip` into `<game>/BepInEx/plugins/SuperDecor/Packs/`. No extraction is needed. It then appears in the SuperDecor Shop.
+Extract the pack's `.zip` into its own folder in `<game>/BepInEx/plugins/SuperDecor/Packs/`, so its `manifest.json` is at `Packs/<packId>/manifest.json`. It then appears in the SuperDecor Shop. A `.zip` that is not extracted is not loaded.
 
 **Is it save-safe? Will my placed decor persist?**
 Yes. Every item carries a stable ID derived from its pack and item names, so placements survive reinstalls and updates, provided a pack does not rename those two values.
@@ -93,7 +95,7 @@ SuperDecor loads through BepInEx, and a large game update can break BepInEx mods
 SuperDecor is built for singleplayer. I do not test co-op and cannot promise it works there. Co-op is on the planned-updates list below.
 
 **Do players who install my pack need anything?**
-They need the base SuperDecor mod and Tobey's BepInEx pack. Your pack is a drop-in `.zip` on top of that.
+They need the base SuperDecor mod and Tobey's BepInEx pack. Your pack is a `.zip` they extract into SuperDecor's `Packs` folder.
 
 **Can I share or sell the packs I make?**
 Yes. The framework, the generator, and the documentation are Apache 2.0, so you are free to build and distribute packs. The assets in your pack are yours. Please do not reuse the first-party Leptoon assets; those are All Rights Reserved.

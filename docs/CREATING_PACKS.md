@@ -24,7 +24,7 @@ com.yourname.yourpack/
   icons/coffee_machine.png      optional store icon (the generator can render this for you)
 ```
 
-Release that folder as a `.zip`. Players drop it into `BepInEx/plugins/SuperDecor/Packs/`. Done.
+Release that folder's contents as a `.zip`. Players extract it into its own folder in `BepInEx/plugins/SuperDecor/Packs/`.
 
 ## The recommended path: the Expansion Pack Generator
 
@@ -48,8 +48,12 @@ install, no account, nothing leaves your machine.
    makes its bulbs glow in patterns; the **Effects** tab adds particles, sounds, actions, a light timer and
    day states; the **Strings** tab makes an item a light-string kit and holds the pack's string styles;
    **Placement** has the wall, ceiling and table surfaces; **Basics** groups items as Shop variants.
-8. Click **Export data pack**. You get a `<packId>.zip`. Drop it into
-   `<game>/BepInEx/plugins/SuperDecor/Packs/`.
+8. Click **Export data pack**. You get a `<packId>.zip`. Extract it into its own folder,
+   `<game>/BepInEx/plugins/SuperDecor/Packs/<packId>/`.
+
+To change a pack later, open it in the generator again: its folder (an installed pack's folder in `Packs/` works) or its
+`.zip`. The generator keeps nothing between visits, so export before you close the page. It asks first if you try to
+leave with unsaved changes.
 
 The generator can author every supported manifest field, including material tints, sounds, scaling, pack
 dependencies, and a custom base reference. It marks the pack as format 2 only when you use a 2.4.0
@@ -155,10 +159,13 @@ the folder. That is exactly what the generator produces. The full schema is in t
 
 ## Install and test
 
-1. Copy the `.zip` (or the extracted `<packId>/` folder) into
-   `<game>/BepInEx/plugins/SuperDecor/Packs/`.
-2. Launch the game. Open the in-game computer, open the **SuperDecor Shop**, locate your item, purchase it, and place it.
-3. If an item does not appear, the most common causes are a malformed `manifest.json`, a `model` path
+1. Extract the `.zip` into its own folder, `<game>/BepInEx/plugins/SuperDecor/Packs/<packId>/`, so the manifest is at
+   `Packs/<packId>/manifest.json`. SuperDecor loads pack folders only: a `.zip` left in `Packs/` is not read, and the
+   log says so.
+2. Launch the game. Open the Market app on the in-game computer and press the **SuperDecor Shop** button, then find
+   your item, buy it and place it.
+3. If an item does not appear, the most common causes are a pack that is still a `.zip` or was extracted straight into
+   `Packs/` instead of its own folder, a malformed `manifest.json`, a `model` path
    that does not match the file on disk, or a duplicate `internalName` within the pack. Check
    `BepInEx/LogOutput.log` for registration warnings. In a format 2 pack the log also lists fields it does
    not know (usually a typo) and anything it had to cut back to a limit, such as too many bulbs on one

@@ -17,7 +17,7 @@ code pack later without changing any item ID and without breaking players' saves
 
 ## Manifest schema
 
-A data pack is a folder, shipped as a `.zip`, under `BepInEx/plugins/SuperDecor/Packs/<packId>/`:
+A data pack is a folder under `BepInEx/plugins/SuperDecor/Packs/<packId>/`, shipped as a `.zip` that players extract into that folder:
 
 ```
 com.yourname.yourpack/
@@ -27,7 +27,7 @@ com.yourname.yourpack/
   sounds/place.ogg              optional
 ```
 
-The loader reads both extracted `<packId>/` folders and `<packId>.zip` archives.
+The loader reads pack folders only (from SuperDecor 2.4.0); a `.zip` in `Packs/` is not read.
 
 This section covers format 1, which every SuperDecor 2.x reads. SuperDecor 2.4.0 adds format 2
 (`"formatVersion": 2`): real lights, bulb groups with patterns, light shows, particles, sounds, actions the

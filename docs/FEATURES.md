@@ -108,7 +108,7 @@ Items that come in several versions, such as colours or sizes, show as one card 
 
 ## Expansion packs
 
-Anyone can add more decor through expansion packs. To install one, drop its `.zip` into `<game>/BepInEx/plugins/SuperDecor/Packs/`. No extraction is needed: the mod reads both `.zip` archives and unpacked pack folders. Installed packs appear in the SuperDecor Shop automatically.
+Anyone can add more decor through expansion packs. To install one, extract its `.zip` into its own folder in `<game>/BepInEx/plugins/SuperDecor/Packs/`, so the pack's `manifest.json` is at `Packs/<packId>/manifest.json`. SuperDecor loads pack folders only. Installed packs appear in the SuperDecor Shop automatically.
 
 Packs that use lights, sounds, actions, strings or the other 2.4.0 features need SuperDecor 2.4.0 or later. An older SuperDecor skips such a pack and names it in `BepInEx/LogOutput.log`; packs made for earlier versions keep working.
 
