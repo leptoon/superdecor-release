@@ -78,7 +78,7 @@ Some items are timers for all decor lights. While one is placed, the decor light
 
 ## Lights
 
-Decor lights are real lights: they light the floor, the walls and the shelves around them, and bulbs glow in their own colors by day and by night. SuperDecor keeps their cost down the way the game handles its street lamps: lights near you stay on, farther ones fade out, and only the nearest few cast shadows. If your frame rate drops in a store full of lights, lower `Max Active Lights` in the `[Decor Lights]` section of the config file. 256 is the default; 96 or 64 suit slower machines.
+Decor lights are real lights: they light the floor, the walls and the shelves around them, and bulbs glow in their own colors by day and by night. SuperDecor keeps their cost down the way the game handles its street lamps: lights near you stay on, farther ones fade out, and only the nearest few cast shadows. If your frame rate drops in a store full of lights, lower `Max Active Lights` in the `[Decor Lights]` section of the config file. 256 is the default; 96 or 64 suit slower machines. The setting has no upper limit, but every light that is on costs frame time, so raise it only as far as your machine keeps up.
 
 A light without shadows also shines through thin walls and floors, the same as the game's own lamps, so keep lit decor a little away from walls you don't want lit from behind.
 

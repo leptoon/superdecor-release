@@ -558,7 +558,8 @@ Lights are managed for frame time, like the game's street lamps: lights near the
 by distance, and shadows go only to the nearest few. The distances, the number of lights on at once and the number of
 shadowed lights are SuperDecor settings (`[Decor Lights]` in the config), not pack fields. Defaults, set by three light
 studies: the manager picks at most 256 lights to be on, 4 of them with shadows, lights off beyond 80 m, fading from
-60 m, shadows within 17 m. When a nearer light comes into the picked set, it fades in over about six frames while the
+60 m, shadows within 17 m. The number of lights on has no upper limit: a player whose machine keeps up can raise it as
+far as they like. When a nearer light comes into the picked set, it fades in over about six frames while the
 light it replaces fades out by as much, so the number of lights on stays at the limit and nothing pops. A light keeps
 its shadow a little beyond the shadow distance once it has one (to about 19 m), so shadows do not flicker at the edge.
 The pack must still look right with 64 lights picked, the value to suggest for slower machines.
@@ -1215,7 +1216,7 @@ Each built string (every drape and spiral, and each icicle line) has these caps.
 | Anchors the player sets (drape) | 64 |
 | Bulbs, icicle drop bulbs included | 2,048 (as a bulb group, section 18) |
 | Halos | One per kept bulb, so 2,048 |
-| Real lights from `lightsEvery` | 512, the most the light manager can have on at once (as an item, section 18) |
+| Real lights from `lightsEvery` | 512 (as an item, section 18) |
 | Segments (`kind` `segments`) | 2,048 |
 
 When a string would exceed a cap, SuperDecor thins it evenly along its whole length and never cuts one end off:
