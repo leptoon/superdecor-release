@@ -8,14 +8,16 @@ SuperDecor lets you purchase and place decorative items throughout your store. T
 
 - **Static props:** signs, plants, carts, baskets, bins, and the like.
 - **Animated decor:** items that animate on their own, such as a wall clock, a pedestal fan, or a spinning sign. The motion plays automatically once the item is placed; no player setup is required.
-- **Interactive decor:** items that respond to the player, supplied by code packs. The first-party Showcase aquarium, for instance, has fish that swim, rising bubbles, and an internal light you can toggle.
+- **Interactive decor:** items you can use. A pack can give an item up to three actions: switch its lights, change its bulb pattern, play music, wind up a music box, shake a snow globe, or start a toy train. Code packs can go further: the first-party Showcase aquarium has fish that swim, rising bubbles, and an internal light you can toggle.
+- **Lit decor:** lamps, spotlights, light strings and trees with real lights and glowing bulbs. Bulbs can twinkle, chase or fade, and each item comes on when its pack says: always, at dusk when the street lamps come on, while the store is open, or by its own switch.
+- **Decor with sound and effects:** music, sounds that play when you place or use an item, and particles such as snow, smoke, sparkles and embers.
 - **Physics decor:** props with genuine physics that you can bump and roll around the store, like the example Orange Physics Ball. The framework holds them steady while you reposition them and restores their resting place when you reload.
 
 ## Buying decor: the SuperDecor Shop
 
-Expansion decor is purchased through the **SuperDecor Shop**, a browsing overlay you open from the in-game market computer. It presents every installed item, organized by category, with a detail panel for the current selection, and it adds your choices to the cart and checks out through the game's standard purchase flow. The Shop reads whatever packs you have installed, so newly added packs appear without any configuration.
+Expansion decor is purchased through the **SuperDecor Shop**, a browsing overlay you open from the in-game market computer. It presents every installed item, organized by category, with a detail panel for the current selection, and it adds your choices to the cart and checks out through the game's standard purchase flow. The Shop reads whatever packs you have installed, so newly added packs appear without any configuration. A scroll bar beside the list moves through long categories, and an item's detail panel starts with a few short lines on where it goes and what it does, such as when its lights come on or how long its string can be.
 
-By default, expansion decor is kept off the vanilla Furnitures page, so the Shop is its single, uncluttered home. If you would rather browse it alongside the stock furniture as well, set `HideExpansionFromVanillaPage` to `false` in the `[SuperDecorShop]` section of the config file.
+By default, expansion decor is kept off the vanilla Furnitures page, so the Shop is its single, uncluttered home. If you would rather browse it alongside the stock furniture as well, set `Show Decor Only In SuperDecor Shop` to `false` in the `[SuperDecor Shop]` section of the config file.
 
 ## Placing and editing decor
 
@@ -51,13 +53,67 @@ A sub-mode of Decor Edit Mode for exact placement. While editing an item, press 
 | `WASD`, `Space`, `Z`, MMB | Precision Mode | Free navigation: WASD moves, Space and Z fly up and down, hold the middle mouse button to look around. |
 | `Esc` | layered | Step back one layer at a time: Precision Mode, then Decor Edit Mode, then the game menu. |
 | `F4` | anytime | Show or hide the edit-mode info bar (returns to shown on restart). |
+| `E`, tap | aiming at decor that has actions, empty hands | Run the item's first action. |
+| `E`, hold | aiming at decor that has actions, empty hands | Open the item's menu when it has two or more actions; run its only action otherwise. |
+| `1`, `2`, `3` | aiming at decor that has actions, empty hands | Run the item's action 1, 2 or 3. |
+
+Light-string kits have their own keys while you lay a string; see [Light strings](#light-strings).
+
+## Using decor items
+
+Aim at a placed item that has actions, with empty hands, and a line under the game's own hint says what `E` does, for example `[E] Shake   Hold [E] More options`. Items whose lights follow a schedule add a note such as "Lights at dusk". The line is in your game language.
+
+- Tap `E` to run the item's first action.
+- Hold `E` to open the item's menu when it has two or more actions, then click an action or press its number. The X, a right click or `Esc` closes the menu; `Esc` also opens the game's pause menu. An item with only one action runs it when you let go.
+- The number keys `1`, `2` and `3` run actions 1, 2 and 3. You can change the use key and these keys in the `[Decor Actions]` section of the config file.
+- The game's Use (the left mouse button) works as it does in the game: holding it picks the item up to move it.
+
+Actions don't run in Decor Edit Mode or Precision Mode, while you hold or place something, or while a menu, the computer or a text field is open. Actions have no gamepad button yet.
+
+Whether an item's lights are switched off and which pattern it shows are saved with your store.
+
+### The decor light timer
+
+Some items are timers for all decor lights. While one is placed, the decor lights that follow it switch on and off on its schedule, for example at dusk, while the store is open, or from dusk until closing. Its action switches all of them by hand until the schedule next changes. With several timers placed, the one placed last is in charge. Box it up and the one placed before it takes over; with no timer left, the decor lights stay on until you switch them.
+
+## Lights
+
+Decor lights are real lights: they light the floor, the walls and the shelves around them, and bulbs glow in their own colors by day and by night. SuperDecor keeps their cost down the way the game handles its street lamps: lights near you stay on, farther ones fade out, and only the nearest few cast shadows. If your frame rate drops in a store full of lights, lower `Max Active Lights` in the `[Decor Lights]` section of the config file. 256 is the default; 96 or 64 suit slower machines. The setting has no upper limit, but every light that is on costs frame time, so raise it only as far as your machine keeps up.
+
+A light without shadows also shines through thin walls and floors, the same as the game's own lamps, so keep lit decor a little away from walls you don't want lit from behind.
+
+## Light strings
+
+A light-string kit is bought and placed like any other decor. When you place it from its box, the string tool opens:
+
+| Key | Action |
+|---|---|
+| Left-Click | Drape: add a point where you aim. Spiral: pick the tree (or other item) to wind the string around. |
+| `Backspace` | Remove the last point. |
+| Scroll | Drape: more or less droop. Spiral: more or fewer turns. |
+| `N` | Switch between drape and spiral, when the kit offers both. |
+| Right-Click or `Enter` | Finish the string. |
+| `Esc` | Cancel. A new string is dropped and the kit stays where you put it. |
+| `Ctrl+Z`, `Ctrl+Y` | Undo and redo inside the tool. |
+
+A panel shows the next step, every key and how much string is left, for example "12.4 m of 30 m". Each kit covers a set length of string, 30 m unless its pack sets another (up to 200 m). The tool stops a point where the string runs out and shows the part it can't reach in red. Laid along the ground, a floor or a counter top, a string lies flat with its bulbs pointing up. A pack can give every bulb of a string its own small light, which throws a soft spot of the bulb's color on the wall behind it. The kit item is the string's handle. Pick it up in Decor Edit Mode and put it down again to reopen its string in the tool. Box it up, sell it or trash it, and the string goes with it. In Decor Edit Mode with empty hands, `Ctrl+Z` and `Ctrl+Y` undo and redo a whole string.
+
+## Walls, ceilings and tables
+
+Decor made for a wall hangs on walls, ceiling decor hangs from the ceiling, and table decor stands on the floor or on table, shelf and counter tops. Each kind places only where it fits: aim somewhere else and its outline turns red, with a line under the crosshair saying where it goes. Everything else stands on the floor as before.
+
+## Variants in the Shop
+
+Items that come in several versions, such as colours or sizes, show as one card in the SuperDecor Shop with the number of options in its corner. Pick a version in the detail panel, then add it to the cart.
 
 ## Expansion packs
 
-Anyone can add more decor through expansion packs. To install one, drop its `.zip` into `<game>/BepInEx/plugins/SuperDecor/Packs/`. No extraction is needed: the mod reads both `.zip` archives and unpacked pack folders. Installed packs appear in the SuperDecor Shop automatically.
+Anyone can add more decor through expansion packs. To install one, extract its `.zip` into its own folder in `<game>/BepInEx/plugins/SuperDecor/Packs/`, so the pack's `manifest.json` is at `Packs/<packId>/manifest.json`. SuperDecor loads pack folders only. Installed packs appear in the SuperDecor Shop automatically.
+
+Packs that use lights, sounds, actions, strings or the other 2.4.0 features need SuperDecor 2.4.0 or later. An older SuperDecor skips such a pack and names it in `BepInEx/LogOutput.log`; packs made for earlier versions keep working.
 
 To create your own, see [Creating packs](CREATING_PACKS.md) (no code) and [Code packs](CODE_PACKS.md) (custom C#).
 
 ## Save compatibility
 
-Each decor item carries a permanent in-game ID derived from its pack and item names, so the decor you place persists across reinstalls and game updates. See [Save-safe naming](API_REFERENCE.md#deterministic-ids) in the API reference for the details that matter to pack authors.
+Each decor item carries a permanent in-game ID derived from its pack and item names, so the decor you place persists across reinstalls and game updates. What SuperDecor adds on top of the game's own furniture data (light strings, switched-off lights, patterns, the timer in charge, an advent calendar's day) is kept in its own file next to the game's save. See [Save-safe naming](API_REFERENCE.md#deterministic-ids) in the API reference for the details that matter to pack authors.
