@@ -259,7 +259,7 @@ rendered as dark solid metal. That is fixed. Packs that worked around it with an
 | `emissiveFactor`, `emissiveTexture`, `KHR_materials_emissive_strength` | Glow. Strength above 1 makes bulbs brighter than white. Bloom exists only on the game's High quality *(observed: HDR is on at High only)*; halos (section 7) make bulbs read on the other levels |
 | `alphaMode` `OPAQUE` | Solid |
 | `alphaMode` `MASK` with `alphaCutoff` (default 0.5) | Cut-out: pine needles, tinsel, holly |
-| `alphaMode` `BLEND` | See-through. Drawn after the solid scene. In the light studies, glass baubles, a snow globe and an ice block looked the same with 16 to 160 real lights in view, on High and Low (judged from photos) |
+| `alphaMode` `BLEND` | See-through. Drawn after the solid scene. In the light studies, glass ornaments, a snow globe and an ice block looked the same with 16 to 160 real lights in view, on High and Low (judged from photos) |
 | `doubleSided` | Both faces drawn, each lit from its own side (with SuperDecor's shader bundle; without it the back faces of glossy materials look pale) |
 | Sampler `wrapS`, `wrapT` | `REPEAT`, `CLAMP_TO_EDGE`, `MIRRORED_REPEAT` |
 | Sampler filters | Honoured; mipmaps are always built, and textures are compressed when they load |
@@ -294,7 +294,7 @@ otherwise take the defaults below.
 | `sdShader` | `shaderName` | Use | Settings |
 |---|---|---|---|
 | `lit` | none | The normal material (default) | none |
-| `glass` | `SuperDecor/Glass` | Baubles that reflect the store, the snow globe's dome | Tint from the base colour, smoothness from roughness, `ior` from `KHR_materials_ior` (default 1.5), `extras.sdDistortion` 0 to 1 (default 0: reflects only; above 0 bends the view behind it) |
+| `glass` | `SuperDecor/Glass` | Ornaments that reflect the store, the snow globe's dome | Tint from the base colour, smoothness from roughness, `ior` from `KHR_materials_ior` (default 1.5), `extras.sdDistortion` 0 to 1 (default 0: reflects only; above 0 bends the view behind it) |
 | `water` | `SuperDecor/Water` | Snow-globe water | Tint from the base colour, `extras.sdDistortion` (default 0.3) |
 | `ice` | `SuperDecor/Ice` | Ice sculptures, the village pond | Tint from the base colour, `extras.sdFrost` 0 to 1 (default 0.4), normal map honoured |
 | `flame` | `SuperDecor/Flame` | Candles, the fireplace | The emissive or base colour texture as the flame; `extras.sdFlipbook` `[columns, rows, framesPerSecond]` for a flipbook (default one frame, moved by the shader) |
@@ -322,7 +322,7 @@ quality level)*.
 
 In format 1, every field is applied, with its default when left out, as in 2.3.1. In format 2, only the fields the entry
 contains are applied; the others keep the glTF material's values. One model with several items, each with its own
-override (for example eight bauble finishes or warm white and multicolour strings), is the way to make variants.
+override (for example eight ornament finishes or warm white and multicolour strings), is the way to make variants.
 
 ---
 
@@ -1251,7 +1251,7 @@ What the player sees in SuperDecor 2.4.0's Shop:
   its picture, name and price are on the card. A search that matches only one variant's name still finds the group.
 - **A choice in the detail panel:** a button per variant, in the order the manifest lists them, labelled by
   `variantLabel`. Picking one shows that variant's picture, name, price and description; **Add to cart** buys the
-  chosen one. Give every variant a name that reads well on its own (for example "Glass Bauble, Red"), because the
+  chosen one. Give every variant a name that reads well on its own (for example "Glass Ornament, Red"), because the
   cart, the box and the game's furniture list show the name, not the label.
 - Groups are per pack: two packs with the same group name show two cards. Leading and trailing spaces in the group
   name are ignored; otherwise names must match exactly.
