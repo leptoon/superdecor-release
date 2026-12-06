@@ -107,7 +107,7 @@ Yes, except for `packId` and each item's `internalName`. Those set the permanent
 Check the SuperDecor Shop first; that is where expansion decor appears. Then confirm the base mod loaded, the pack is in the Packs folder, the model path matches the file on disk, and each `internalName` is unique within the pack. `BepInEx/LogOutput.log` records registration warnings. See [Creating packs](docs/CREATING_PACKS.md) for more.
 
 **Does it affect performance?**
-Decor items are just meshes and materials. Keep models reasonable (a few thousand triangles and modest textures), and a normal amount of decor has little impact. Decor lights are real lights, so SuperDecor limits how many are on at once (96 by default). If a store full of lights runs slowly, set `Max Active Lights` lower in the config file; 64 suits slower machines.
+Decor items are just meshes and materials. Keep models reasonable (a few thousand triangles and modest textures), and a normal amount of decor has little impact. Decor lights are real lights, so SuperDecor limits how many are on at once (256 by default). If a store full of lights runs slowly, set `Max Active Lights` lower in the config file; 96 or 64 suit slower machines. The setting has no upper limit, but every light that is on costs frame time, so raise it only as far as your machine keeps up.
 
 ## Planned updates
 
