@@ -163,7 +163,7 @@ instead of taking the default above:
 | Field | Type | Default |
 |---|---|---|
 | `materialName` | string | empty: when set, the override applies to every material with that name instead of `materialIndex` |
-| `emissiveColor` | `"#RRGGBB"` | the material's own glow colour |
+| `emissiveColor` | `"#RRGGBB"` | the material's own glow color |
 | `emissiveTexture` | string | none |
 | `emissiveStrength` | number (0 to 100) | the material's own |
 

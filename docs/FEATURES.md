@@ -76,7 +76,7 @@ Some items are timers for all decor lights. While one is placed, the decor light
 
 ## Lights
 
-Decor lights are real lights: they light the floor, the walls and the shelves around them, and bulbs glow in their own colours by day and by night. SuperDecor keeps their cost down the way the game handles its street lamps: lights near you stay on, farther ones fade out, and only the nearest few cast shadows. If your frame rate drops in a store full of lights, lower `Max Active Lights` in the `[Decor Lights]` section of the config file. 96 is the default and 64 suits slower machines.
+Decor lights are real lights: they light the floor, the walls and the shelves around them, and bulbs glow in their own colors by day and by night. SuperDecor keeps their cost down the way the game handles its street lamps: lights near you stay on, farther ones fade out, and only the nearest few cast shadows. If your frame rate drops in a store full of lights, lower `Max Active Lights` in the `[Decor Lights]` section of the config file. 96 is the default and 64 suits slower machines.
 
 A light without shadows also shines through thin walls and floors, the same as the game's own lamps, so keep lit decor a little away from walls you don't want lit from behind.
 
@@ -104,7 +104,7 @@ Decor made for a wall hangs on walls, ceiling decor hangs from the ceiling, and 
 
 ## Variants in the Shop
 
-Items that come in several versions, such as colours or sizes, show as one card in the SuperDecor Shop with the number of options in its corner. Pick a version in the detail panel, then add it to the cart.
+Items that come in several versions, such as colors or sizes, show as one card in the SuperDecor Shop with the number of options in its corner. Pick a version in the detail panel, then add it to the cart.
 
 ## Expansion packs
 
