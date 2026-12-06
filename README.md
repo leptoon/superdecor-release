@@ -48,7 +48,7 @@ breaks existing saves, so treat those names as permanent once a pack is released
 - Purchase decor from the built-in **SuperDecor Shop**, which presents every installed item by category. (Expansion decor is kept off the vanilla Furnitures page by default; a config option restores it there.)
 - Refine placement with two editing modes: **Decor Edit Mode** (select, reposition, nudge, rotate, swap) and **Precision Mode** (on-screen move/rotate/scale gizmos, a numeric panel, undo/redo, and a free-fly camera).
 - Animated decor moves on its own; physics decor can be bumped and rolled around the store.
-- From 2.4.0: real lights and glowing bulbs with patterns, music and sounds, snow, smoke and sparkle effects, items you use with a click or the number keys, light strings you drape or wind round a tree, a roofline that outlines the store, decor for walls, ceilings and tables, and variants grouped in the Shop.
+- From 2.4.0: real lights and glowing bulbs with patterns, music and sounds, snow, smoke and sparkle effects, items you use with `E` or the number keys, light strings you drape or wind round a tree, decor for walls, ceilings and tables, and variants grouped in the Shop.
 - Add more decor by installing expansion packs.
 
 Full details and the keybinds are in [In-game features](docs/FEATURES.md).

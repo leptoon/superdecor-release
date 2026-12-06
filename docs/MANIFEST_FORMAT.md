@@ -5,7 +5,7 @@ What a data pack's `manifest.json` and `.glb` files may contain, and how SuperDe
 | Format | `formatVersion` | Read by | Adds |
 |---|---|---|---|
 | 1 | `1` (or absent) | SuperDecor 2.0 and later | Models, icons, transform, placement, collision, mesh animation, material overrides |
-| 2 | `2` | SuperDecor 2.4.0 and later | Real lights, bulb groups with patterns and halos, light shows, particles, sounds, interaction actions, day state, wall, ceiling and table placement, light strings (drape, spiral, roofline), Shop variants, glass, water, ice and flame materials |
+| 2 | `2` | SuperDecor 2.4.0 and later | Real lights, bulb groups with patterns and halos, light shows, particles, sounds, interaction actions, day state, wall, ceiling and table placement, light strings (drape, spiral), Shop variants, glass, water, ice and flame materials |
 
 Format 2 is frozen for SuperDecor 2.4.0: the field names, types, defaults and glTF conventions below will not change.
 Later additions are additive. Full glTF materials (section 4) apply to every pack on 2.4.0, whatever its format; section 1,
@@ -32,7 +32,7 @@ Statements marked *(inferred)* are reasoned from code or documentation and not s
 11. Interaction
 12. Day state
 13. Placement surfaces
-14. Light strings: drape, spiral and roofline
+14. Light strings: drape and spiral
 15. Shop variants
 16. glTF node and clip names
 17. Blender export settings
@@ -527,6 +527,9 @@ With every schedule, the item's own switch (`toggleLights`) and the master switc
 
 Cookies:
 
+- **What a cookie is.** A cookie is a stencil for a spot light: a black-and-white picture the light shines through.
+  White lets the light through and black blocks it, so the spot throws the picture's shape (a snowflake, a star, a
+  window frame) onto the floor or wall it lights, instead of a plain round pool of light.
 - **One texture per file.** Every light and item that names the same file shares one texture, loaded once. The game
   packs every cookie in view into one atlas per frame, and on Low a 512 px atlas holds a single 512 px cookie, so two
   different cookies in view are drawn at half size there *(inferred from URP's code)*. Reuse one file per pattern and
@@ -543,13 +546,18 @@ Cookies:
   item is held for placement. The pattern lights the floor and walls on every quality level the game has *(seen in game
   on High, Medium and Low)*; on Low and Medium a see-through or glowing decor surface may show the
   light without its pattern *(inferred)*.
+- **Only inside the cone.** The pattern lands only where the spot shines. The game's renderer (URP 17.3) has a flaw:
+  with a cookie light in view, the game's two fill directional lights either repeated the cookie over everything they
+  light or went dark. While any decor light has a cookie, SuperDecor gives the scene's directional lights a plain white
+  cookie, which avoids it *(seen in game on High, Medium and Low, with the street lamps on and off)*. Nothing in a
+  pack changes.
 
 ### The light manager
 
 Lights are managed for frame time, like the game's street lamps: lights near the camera stay on, farther ones fade out
 by distance, and shadows go only to the nearest few. The distances, the number of lights on at once and the number of
-shadowed lights are SuperDecor settings (`[Decor Lights]` in the config), not pack fields. Defaults, set by two light
-studies: the manager picks at most 96 lights to be on, 4 of them with shadows, lights off beyond 80 m, fading from
+shadowed lights are SuperDecor settings (`[Decor Lights]` in the config), not pack fields. Defaults, set by three light
+studies: the manager picks at most 256 lights to be on, 4 of them with shadows, lights off beyond 80 m, fading from
 60 m, shadows within 17 m. When a nearer light comes into the picked set, it fades in over about six frames while the
 light it replaces fades out by as much, so the number of lights on stays at the limit and nothing pops. A light keeps
 its shadow a little beyond the shadow distance once it has one (to about 19 m), so shadows do not flicker at the edge.
@@ -558,6 +566,9 @@ The pack must still look right with 64 lights picked, the value to suggest for s
 What the limit costs (second light study, one machine, High, 2560 x 1440, night): pack-like layouts of 124 to 174
 lights cost +0.5 to +1.3 ms per frame at the median with 96 picked; the worst case, hundreds of small lights crowded in
 view, costs about +2 ms with 96 picked and about +1.2 ms with 64. Each shadowed light adds about 0.1 to 0.2 ms.
+A light on every bulb (third study, the same machine, High, night, frame rate uncapped; C9 strings 18.7 m long
+with 63 lights each, 3 candela, range 0.6 m): one string adds about 0.4 ms per frame; three strings (189 lights) add 1.6
+to 2.3 ms with every light on, and about 0.5 ms less with 96 picked (the run's baseline drifted by up to 0.5 ms).
 
 Budget from the first light study: estimates of the workload, not guarantees (lights in view at once, shadows off,
 about ±25 %; measured with every light on in tight grids, at 2560 x 1440 on one machine, inside the store and on the
@@ -705,10 +716,10 @@ A group with `lightsEvery` N gets one point light per N bulbs. Light k sits at t
 that is past the end). It takes that bulb's pattern level and, unless `light.color` is set, that bulb's colour. So a
 chasing string's lights chase, and on a multicolour string each light takes the colour of the bulb it stands for. A
 light authored in the `.glb` joins a group through its name (`light.<group>`, for example `light.a.3`) or
-`lights.nodes[].group`; it then follows the level and colour of the group's bulb nearest to it (found once when the
-model loads). A light's colour is set once, when the item loads: with `colorCycle` it keeps its bulb's own colour, not
-the palette's. Authored lights spread along a string so they cycle through groups `a` to `e` give a multicolour
-string's real light all five colours.
+`lights.nodes[].group`; it then follows the level and color of the group's bulb nearest to it (found once when the
+model loads). Under `colorCycle` such a light also takes the palette color its bulb shows, step by step, at full
+brightness with the hue kept, as a steady bulb's light does; with `light.color` set it keeps that color. Authored lights
+spread along a string so they cycle through groups `a` to `e` give a multicolor string's real light all five colors.
 
 **Bulbs take no light from real lights.** A bulb is lit by its own glow, the sun or moon and the sky, never by a real
 light (a decor light or a street lamp), so a dimmed bulb beside a light keeps an even look instead of a lit half and a
@@ -915,26 +926,32 @@ An item lists up to three actions, numbered 1 to 3 in the order of `interaction.
 
 | Input | When | What it does |
 |---|---|---|
-| A quick press of the game's **Use** (left mouse button unless the player rebound it in the game's settings) | Aiming at the item, hands empty | Runs action 1 |
-| **1**, **2**, **3** (the number keys above the letters) | Aiming at the item, hands empty | Runs action 1, 2 or 3. A number with no action does nothing |
-| Holding the game's Use | Aiming at the item | Picks the item up to move it, as before (the game's hold-to-carry) |
+| A tap of **E** (SuperDecor's `[Decor Actions] Use Key`) | Aiming at the item, hands empty | Runs action 1 |
+| Holding **E** (about a third of a second) | Aiming at the item, hands empty | Opens the item's menu when it has two or more actions; runs its only action otherwise |
+| **1**, **2**, **3** (the number keys above the letters, or the keypad in the menu) | Aiming at the item, hands empty, or in its menu | Runs action 1, 2 or 3. A number with no action does nothing |
+| The game's **Use** (left click) | Aiming at the item | The game's own: holding it picks the item up to move it. SuperDecor runs nothing on it |
 
+- **The menu.** Holding E opens a small window in the middle of the screen: the item's name as its title, one button
+  per action with its number, a red X, and the line "Click an option or press its number". The player stands still and
+  the cursor shows while it is open. A click on a button or the action's number picks it; the X, a right click or Esc
+  closes it, as do the pause menu, a save, or the item going away. Esc also opens the game's pause menu.
 - **The prompt.** While the player aims at an item that has actions, SuperDecor shows one line under the game's own aim
-  hint, in the player's language, listing the actions with their keys, for example
-  `[LMB] [1] Shake   [2] Play / stop music`. The game's own hold-to-carry hint (Move) stays as it is, so both show
-  together. The action names are the prompts in the table above; packs do not write prompt text.
-- **Why these keys.** The game's quick press of Use does nothing on placed decor today: the game uses it only on
-  security cameras, and holding Use carries the item *(read from the game code: `Furniture.InstantInteract` acts only
-  when the furniture has a security camera; its holding hint is the carry hint)*. The number keys are bound neither
+  hint, in the player's language: the key and action 1, and with two or more actions the hold line, for example
+  `[E] Wind up   Hold [E] More options`. An item whose lights follow a schedule adds a note, such as "Lights at dusk",
+  and shows it even without actions. The game's own hold-to-carry hint (Move) stays as it is, so both show together.
+  The action names are the prompts in the table above; packs do not write prompt text.
+- **Why these keys.** Left click is the game's Use: a hold of it carries the item, so it runs no decor action.
+  E is the game's Open/Close key for a box in hand and its Next key with Q; SuperDecor
+  reads it only with empty hands at decor, so a box in hand keeps the game's meaning. The number keys are bound neither
   by the game's default keys (W, A, S, D, the arrows, Space, Shift, Ctrl, Q, E, R, F, G, C, X, T, P, M, Tab, Enter,
   Esc, Backspace, F5, `=`, `-` and the mouse buttons) nor by SuperDecor (B, G, H, Tab, Y, U, Z, Alt, F4, the arrows
   and the editing keys of Decor Edit Mode).
 - **When actions do not run.** In Decor Edit Mode (B) and Precision Mode (G), while the player holds or places
   anything, and while a menu, the computer or a text field is open. In those states the keys keep their usual meaning.
-- **Gamepad.** A quick press of the gamepad's Use runs action 1. Actions 2 and 3 have no gamepad input in 2.4.0.
-- **Rebinding.** Use follows the game's own key settings. The number keys are SuperDecor settings with 1, 2 and 3 as
-  defaults; whatever the player sets, action N is always the Nth entry of `interaction.actions`, so a pack can rely on
-  the order.
+- **Gamepad.** Actions have no gamepad input in 2.4.0 (the gamepad's Use carries the item, as in the game).
+- **Rebinding.** The use key and the number keys are SuperDecor settings (`[Decor Actions] Use Key`, default E;
+  `Action 1 Key` to `Action 3 Key`, defaults 1, 2 and 3); whatever the player sets, action N is always the Nth entry of
+  `interaction.actions`, so a pack can rely on the order.
 - `sounds.interaction` plays when an action that names no `sound` runs (format 2 only, policy 3).
 
 ### Master switch and timer (`master` block)
@@ -1021,20 +1038,20 @@ The exporter turns that into glTF's +Y up and +Z front, and SuperDecor handles t
 
 | Surface | Pivot (object origin) | Orientation | Placed on |
 |---|---|---|---|
-| `floor` | Bottom centre | Front −Y | Floors and the ground outside, as today |
-| `wall` | Centre of the back face, the side that touches the wall | Back is +Y, front −Y faces into the room, +Z up | Walls inside and outside; the back is laid flat on the wall and the player turns the item only around the wall's normal |
-| `ceiling` | The top attach point (hook or string top) | +Z towards the ceiling, the model hangs down, front −Y | Ceilings; the player turns it around the vertical |
-| `table` | Bottom centre | Front −Y | Upward-facing tops of tables, shelves, checkouts and other decor |
+| `floor` | Bottom center | Front −Y | Floors and the ground outside, as today |
+| `wall` | Center of the back face, the side that touches the wall | Back is +Y, front −Y faces into the room, +Z up | Walls inside and outside; the back is laid flat on the wall and the player turns the item only around the wall's normal |
+| `ceiling` | The top attach point (hook or string top) | +Z toward the ceiling, the model hangs down, front −Y | Ceilings; the player turns it around the vertical |
+| `table` | Bottom center | Front −Y | Floors and the ground outside, and the upward-facing tops of tables, shelves, checkouts and other decor |
 
 *(Inferred, not yet seen in the game: SuperDecor's loader mirrors glTF's Z axis, so the front ends up on the model's
-local −Z in the game, and wall placement takes the item's back as its local +Z.)* A table top is a surface that faces
-up (within about 25 degrees of level) and is not the floor, the storage floor or the ground outside: a part of the
-game's scene with a tag of its own counts at any height, and an untagged one when it is at least 0.25 m above the floor
-under it. `transform.offset` and `transform.rotation` still apply after the surface rule.
+local −Z in the game, and wall placement takes the item's back as its local +Z.)* A table item goes on any surface that
+faces up within about 25 degrees of level: the floor, the storage floor and the ground outside as well as table, shelf
+and counter tops. A wall, a slope or a ceiling is refused. `transform.offset` and `transform.rotation` still apply
+after the surface rule.
 
 ---
 
-## 14. Light strings: drape, spiral and roofline
+## 14. Light strings: drape and spiral
 
 A light string, garland or tinsel is sold as a **kit**: one Shop item with a maximum length. Placing it opens a tool in
 which the player sets anchor points; SuperDecor builds the string between them (the wire sags between anchors), places
@@ -1066,7 +1083,7 @@ string in the tool.
 | `icicle.dropLengths` | float[] | `[0.15, 0.3, 0.45]` | 0.05 to 2 | Drop lengths, repeated in order |
 | `icicle.bulbSpacing` | float | `0.10` | 0.03 to 1 | Metres between bulbs along each drop; a drop of length d carries floor(d / bulbSpacing) + 1 bulbs, the first on the line |
 | `pattern`, `patterns`, `speed`, `seed`, `minLevel`, `emission`, `channels`, `colors`, `period`, `cue` | | | | As in bulb groups (section 7) |
-| `lightsEvery` | int | `0` | 0 to 400 | One real light every this many bulbs (for a light every 2 m with C9 at 0.30 m, use 7) |
+| `lightsEvery` | int | `0` | 0 to 400 | One real light every this many bulbs. 1 gives every bulb a small spot on the wall behind it (with `light.intensity` about 3 and `light.range` about 0.6 m); for a light every 2 m with C9 at 0.30 m, use 7 |
 | `light`, `halo` | | | | As in bulb groups |
 
 ### Item `string` block (the kit)
@@ -1074,32 +1091,17 @@ string in the tool.
 | Field | Type | Default | Range | Notes |
 |---|---|---|---|---|
 | `string.style` | string | required | | A style id of this pack |
-| `string.maxLength` | float | `7.5` | 0.5 to 100 | Metres of string the kit covers. Bulbs = floor(length / spacing) + 1 |
-| `string.modes` | string[] | `["drape", "spiral"]` | `drape`, `spiral`, `roofline` | `roofline` stands alone |
+| `string.maxLength` | float | `30` | 0.5 to 200 | Meters of string the kit covers. Bulbs = floor(length / spacing) + 1 |
+| `string.modes` | string[] | `["drape", "spiral"]` | `drape`, `spiral` | Another name is dropped with a warning |
 | `string.spiralBounds` | object | none | | The cone a spiral winds on when its target has no `spiralBounds` of its own ("Spiral bounds" below) |
 
-- **Drape:** anchors one after another; each span sags.
+- **Drape:** anchors one after another; each span sags, except on the ground ("On the ground" below).
 - **Spiral:** the player picks a tree (or a point) and the string winds round it from the bottom up, on the cone of
   "Spiral bounds" below; turns and spacing are set in the tool.
-- **Roofline:** SuperDecor outlines the store's roof edge with the style, and fits the outline again after store
-  expansions and added floors. A roofline item covers the whole outline (`maxLength` is ignored); price it as a full
-  set. With style kind `icicle` it hangs icicle lights from the edge.
-  - Placing the kit opens no tool: the string appears once the outline is fitted, about a second later (at once when
-    the outline for the store as it is was fitted earlier in the session). The kit item stays where the player put it and is the string's handle: boxing it up, selling or trashing
-    it removes the string. One roofline per kit item: a second copy of the same kit stays a plain item.
-  - The outline is the store's footprint seen from above, traced on a 0.5 m grid, so it has straight edges and square
-    corners and may sit up to about a quarter metre off the wall. The string runs at the top storey's cornice: 3.0 m
-    over the shop, and with SuperStructures floors the top floor's ceiling (6.85 m for floor 2, then 3.84 m more per
-    floor). It starts at the outline corner nearest the kit and runs round the store anticlockwise seen from above,
-    back to that corner.
-  - The outline is fitted again a couple of seconds after the store's expansion level, the storage's or the set of
-    floors changes and the opening animations have finished. The string is saved with its outline, so it loads as it
-    was even when the outline cannot be fitted again; if no outline can be fitted, the outline of the walls' box is used
-    instead and the log says so.
 
 The kit item's own `model` is its look in the Shop and in its box. Its `lights` block (schedule, priority, shadows) and
 `showChannel` apply to the built string. A `nextPattern` action on the kit (section 11) steps the built string through
-its style's `patterns`; the choice is saved with the string and kept when a roofline is fitted again.
+its style's `patterns`; the choice is saved with the string.
 
 ### Axes: bulbs and segments
 
@@ -1137,7 +1139,7 @@ A built string, seen from the side (T runs left to right)
 ```
 
 Along the wire, T is the direction of increasing distance from the string's start (the first anchor of a drape, the
-bottom of a spiral, the point of the outline where SuperDecor starts a roofline). U is world up. N is the up direction
+bottom of a spiral). U is world up. N is the up direction
 across the wire: N = normalize(U − (U·T)T).
 
 | Axis of the model | In Blender | In the `.glb` (exporter, +Y Up on) | In the game (after the loader's mirror) | On the string |
@@ -1158,11 +1160,17 @@ up at (x, z, y) in the model's space in the game. In Unity terms, a bulb's rotat
   segment ends at the string's end.
 - **Nearly vertical stretches.** Where the wire is within about 18 degrees of vertical (|U·T| above 0.95), N is not
   defined well, so SuperDecor uses an outward direction O instead: in a spiral, horizontally away from the cone's axis;
-  in a drape, out of the surface the nearer anchor of that span was set on; on a roofline, horizontally away from the
-  store. If O is itself nearly along T (a span between a floor and a ceiling), O is the horizontal direction towards
+  in a drape, out of the surface the nearer anchor of that span was set on. If O is itself nearly along T (a span
+  between a floor and a ceiling), O is the horizontal direction toward
   where the player stood when setting the span, saved with the string. There N = normalize(O − (O·T)T) and every bulb
   points out along N, whatever `bulbAim` says; segments take N as their up. Between |U·T| of 0.90 and 0.95 the two
   directions are blended, so no bulb snaps round as a wire turns vertical.
+- **On the ground.** A span between two anchors set on surfaces that face up (the ground, a floor, a ramp, the top of
+  a table, shelf or counter: the placement rules' floor class, U·n above 0.7) lies straight along them, whatever the
+  sag. A span whose lower anchor (or one at most 5 cm higher than the other end) is on such a surface and whose sag
+  would take it below that anchor leaves it level instead (its sag depth becomes a quarter of its rise), so it never
+  goes under the ground. On both, the bulbs point up (+N), whatever `bulbAim` says. Anchor 0, the kit's handle, holds no
+  span up: its saved normal is the kit's up, which a kit on a wall has too.
 - **Icicle drops** hang straight down from the line. Their bulbs hang straight down too: each bulb's +Z points down and
   its +Y points out from the store; `bulbAim` applies only to bulbs on the line itself. Bulbs are numbered along the line,
   drop by drop, each drop from the top down.
@@ -1200,30 +1208,30 @@ manifest in step.
 
 ### Caps per string
 
-Each built string (every drape, spiral and roofline, and each icicle line) has these caps. A roofline ignores `maxLength`
-and covers the whole outline, which grows with store expansions and added floors, so the caps matter most there.
+Each built string (every drape and spiral, and each icicle line) has these caps.
 
 | Per built string | Most |
 |---|---|
 | Anchors the player sets (drape) | 64 |
 | Bulbs, icicle drop bulbs included | 2,048 (as a bulb group, section 18) |
 | Halos | One per kept bulb, so 2,048 |
-| Real lights from `lightsEvery` | 64 (as an item, section 18; the first light study kept it) |
+| Real lights from `lightsEvery` | 512, the most the light manager can have on at once (as an item, section 18) |
 | Segments (`kind` `segments`) | 2,048 |
 
 When a string would exceed a cap, SuperDecor thins it evenly along its whole length and never cuts one end off:
 
 - **Bulbs.** With length L and `spacing` s, a string asks for n = floor(L / s) + 1 bulbs. Over the cap C = 2,048, the
   spacing becomes s' = L / (C − 1) and bulb k sits at k × s' for k = 0 to C − 1, so both ends keep a bulb. The kept
-  bulbs are numbered 0 to C − 1 in order, and colours, circuits and patterns run over them as over any string. A drape
-  or spiral kit never reaches the cap (100 m at 0.05 m is 2,001 bulbs); only a roofline can.
+  bulbs are numbered 0 to C − 1 in order, and colors, circuits and patterns run over them as over any string. A kit
+  reaches the cap only when its length over its spacing is more than 2,047 (200 m at 0.1 m is 2,001 bulbs; at 0.05 m
+  it asks for 4,001 and keeps 2,048).
 - **Icicle drops.** Over the cap, the drop spacing becomes the smallest value of at least `dropSpacing` × B / C (B the
   bulbs asked for) at which the line has C bulbs or fewer. Drop lengths and the bulbs on each drop do not change; the
   drops spread evenly over the whole edge.
 - **Real lights.** With N = `lightsEvery` and n kept bulbs, the string asks for ceil(n / N) lights (section 7). Over the
-  cap M = 64, the step becomes N' = ceil(n / M), and light k sits at bulb k × N' + floor(N' / 2) (the last bulb if that
-  is past the end). Each light still takes its bulb's level and colour. On a multicolour string, keep in mind that N'
-  is not chosen to avoid a multiple of the number of colours.
+  cap M = 512, the step becomes N' = ceil(n / M), and light k sits at bulb k × N' + floor(N' / 2) (the last bulb if that
+  is past the end). Each light still takes its bulb's level and color. On a multicolor string, keep in mind that N'
+  is not chosen to avoid a multiple of the number of colors.
 - **Segments.** Over the cap, the count is C and the stretch grows to L / (C × `segmentLength`), so the garland stays
   whole.
 - **Halos** follow the kept bulbs.
@@ -1315,7 +1323,7 @@ For Blender 5.3's glTF exporter:
 |---|---|
 | Bulb groups | 16 |
 | Bulbs per group | 2,048 |
-| Real lights (authored and generated) | 64 |
+| Real lights (authored and generated) | 512 |
 | Particle emitters | 4 |
 | Sound clips | 8 |
 | Interaction actions | 3 |

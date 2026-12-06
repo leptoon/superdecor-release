@@ -15,7 +15,7 @@ SuperDecor lets you purchase and place decorative items throughout your store. T
 
 ## Buying decor: the SuperDecor Shop
 
-Expansion decor is purchased through the **SuperDecor Shop**, a browsing overlay you open from the in-game market computer. It presents every installed item, organized by category, with a detail panel for the current selection, and it adds your choices to the cart and checks out through the game's standard purchase flow. The Shop reads whatever packs you have installed, so newly added packs appear without any configuration.
+Expansion decor is purchased through the **SuperDecor Shop**, a browsing overlay you open from the in-game market computer. It presents every installed item, organized by category, with a detail panel for the current selection, and it adds your choices to the cart and checks out through the game's standard purchase flow. The Shop reads whatever packs you have installed, so newly added packs appear without any configuration. A scroll bar beside the list moves through long categories, and an item's detail panel starts with a few short lines on where it goes and what it does, such as when its lights come on or how long its string can be.
 
 By default, expansion decor is kept off the vanilla Furnitures page, so the Shop is its single, uncluttered home. If you would rather browse it alongside the stock furniture as well, set `Show Decor Only In SuperDecor Shop` to `false` in the `[SuperDecor Shop]` section of the config file.
 
@@ -53,20 +53,22 @@ A sub-mode of Decor Edit Mode for exact placement. While editing an item, press 
 | `WASD`, `Space`, `Z`, MMB | Precision Mode | Free navigation: WASD moves, Space and Z fly up and down, hold the middle mouse button to look around. |
 | `Esc` | layered | Step back one layer at a time: Precision Mode, then Decor Edit Mode, then the game menu. |
 | `F4` | anytime | Show or hide the edit-mode info bar (returns to shown on restart). |
-| Quick press of Use (Left-Click) | aiming at decor that has actions, empty hands | Run the item's first action. Holding Use still picks the item up. |
+| `E`, tap | aiming at decor that has actions, empty hands | Run the item's first action. |
+| `E`, hold | aiming at decor that has actions, empty hands | Open the item's menu when it has two or more actions; run its only action otherwise. |
 | `1`, `2`, `3` | aiming at decor that has actions, empty hands | Run the item's action 1, 2 or 3. |
 
-Light-string kits have their own keys while you lay a string; see [Light strings](#light-strings-and-the-roofline).
+Light-string kits have their own keys while you lay a string; see [Light strings](#light-strings).
 
 ## Using decor items
 
-Aim at a placed item that has actions, with empty hands, and a line under the game's own hint lists them with their keys, for example `[LMB] [1] Shake   [2] Play / stop music`. The line is in your game language.
+Aim at a placed item that has actions, with empty hands, and a line under the game's own hint says what `E` does, for example `[E] Shake   Hold [E] More options`. Items whose lights follow a schedule add a note such as "Lights at dusk". The line is in your game language.
 
-- A quick press of the game's Use (left mouse button unless you changed it in the game's settings) runs action 1.
-- The number keys `1`, `2` and `3` run actions 1, 2 and 3. You can change these keys in the `[Decor Actions]` section of the config file.
-- Holding Use picks the item up to move it, as before.
+- Tap `E` to run the item's first action.
+- Hold `E` to open the item's menu when it has two or more actions, then click an action or press its number. The X, a right click or `Esc` closes the menu; `Esc` also opens the game's pause menu. An item with only one action runs it when you let go.
+- The number keys `1`, `2` and `3` run actions 1, 2 and 3. You can change the use key and these keys in the `[Decor Actions]` section of the config file.
+- The game's Use (the left mouse button) works as it does in the game: holding it picks the item up to move it.
 
-Actions don't run in Decor Edit Mode or Precision Mode, while you hold or place something, or while a menu, the computer or a text field is open. On a gamepad, a quick press of Use runs action 1.
+Actions don't run in Decor Edit Mode or Precision Mode, while you hold or place something, or while a menu, the computer or a text field is open. Actions have no gamepad button yet.
 
 Whether an item's lights are switched off and which pattern it shows are saved with your store.
 
@@ -76,31 +78,29 @@ Some items are timers for all decor lights. While one is placed, the decor light
 
 ## Lights
 
-Decor lights are real lights: they light the floor, the walls and the shelves around them, and bulbs glow in their own colours by day and by night. SuperDecor keeps their cost down the way the game handles its street lamps: lights near you stay on, farther ones fade out, and only the nearest few cast shadows. If your frame rate drops in a store full of lights, lower `Max Active Lights` in the `[Decor Lights]` section of the config file. 96 is the default and 64 suits slower machines.
+Decor lights are real lights: they light the floor, the walls and the shelves around them, and bulbs glow in their own colors by day and by night. SuperDecor keeps their cost down the way the game handles its street lamps: lights near you stay on, farther ones fade out, and only the nearest few cast shadows. If your frame rate drops in a store full of lights, lower `Max Active Lights` in the `[Decor Lights]` section of the config file. 256 is the default; 96 or 64 suit slower machines.
 
 A light without shadows also shines through thin walls and floors, the same as the game's own lamps, so keep lit decor a little away from walls you don't want lit from behind.
 
-## Light strings and the roofline
+## Light strings
 
 A light-string kit is bought and placed like any other decor. When you place it from its box, the string tool opens:
 
 | Key | Action |
 |---|---|
-| Left-Click | Drape: add an anchor point where you aim. Spiral: pick the tree (or other item) to wind the string around. |
-| `Backspace` | Remove the last anchor. |
-| Scroll | Drape: more or less sag. Spiral: more or fewer turns. |
-| `M` | Switch between drape and spiral, when the kit offers both. |
+| Left-Click | Drape: add a point where you aim. Spiral: pick the tree (or other item) to wind the string around. |
+| `Backspace` | Remove the last point. |
+| Scroll | Drape: more or less droop. Spiral: more or fewer turns. |
+| `N` | Switch between drape and spiral, when the kit offers both. |
 | Right-Click or `Enter` | Finish the string. |
 | `Esc` | Cancel. A new string is dropped and the kit stays where you put it. |
 | `Ctrl+Z`, `Ctrl+Y` | Undo and redo inside the tool. |
 
-Each kit covers a set length of string; the tool stops an anchor where the string runs out. The kit item is the string's handle. Pick it up in Decor Edit Mode and put it down again to reopen its string in the tool. Box it up, sell it or trash it, and the string goes with it. In Decor Edit Mode with empty hands, `Ctrl+Z` and `Ctrl+Y` undo and redo a whole string.
-
-A roofline kit needs no drawing. About a second after you place it, its lights run along the top edge of your store, and they fit the outline again when the store grows: after an expansion, or a new floor with SuperStructures.
+A panel shows the next step, every key and how much string is left, for example "12.4 m of 30 m". Each kit covers a set length of string, 30 m unless its pack sets another (up to 200 m). The tool stops a point where the string runs out and shows the part it can't reach in red. Laid along the ground, a floor or a counter top, a string lies flat with its bulbs pointing up. A pack can give every bulb of a string its own small light, which throws a soft spot of the bulb's color on the wall behind it. The kit item is the string's handle. Pick it up in Decor Edit Mode and put it down again to reopen its string in the tool. Box it up, sell it or trash it, and the string goes with it. In Decor Edit Mode with empty hands, `Ctrl+Z` and `Ctrl+Y` undo and redo a whole string.
 
 ## Walls, ceilings and tables
 
-Decor made for a wall hangs on walls, ceiling decor hangs from the ceiling, and table decor stands on table tops. Each kind places only on its own surface; everything else stands on the floor as before.
+Decor made for a wall hangs on walls, ceiling decor hangs from the ceiling, and table decor stands on the floor or on table, shelf and counter tops. Each kind places only where it fits: aim somewhere else and its outline turns red, with a line under the crosshair saying where it goes. Everything else stands on the floor as before.
 
 ## Variants in the Shop
 
