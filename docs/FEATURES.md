@@ -104,7 +104,7 @@ Decor made for a wall hangs on walls, ceiling decor hangs from the ceiling, and 
 
 ## Variants in the Shop
 
-Items that come in several versions, such as colours or sizes, show as one card in the SuperDecor Shop with the number of options in its corner. Pick a version in the detail panel, then add it to the cart.
+Items that come in several versions, such as colors or sizes, show as one card in the SuperDecor Shop with the number of options in its corner. Pick a version in the detail panel, then add it to the cart.
 
 ## Expansion packs
 

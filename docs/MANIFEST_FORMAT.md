@@ -68,7 +68,7 @@ loads as it did on 2.3.1. The exact lines are in the policy below.
 
 ### The policy
 
-1. A pack that uses any format 2 field or glTF convention sets `"formatVersion": 2`. SuperDecor 2.4.0 honours format 2
+1. A pack that uses any format 2 field or glTF convention sets `"formatVersion": 2`. SuperDecor 2.4.0 honors format 2
    fields only in a format 2 manifest; in a format 1 manifest it ignores them and logs one warning per pack that names
    them and says to set `formatVersion` 2.
 2. A format 2 pack names the oldest SuperDecor it works with in `minSuperDecorVersion` (section 5). Absent means
@@ -79,7 +79,7 @@ loads as it did on 2.3.1. The exact lines are in the policy below.
    did not work:
    - **Materials.** The `.glb` materials are read in full as section 4 describes: metal-roughness, normal, occlusion
      and emissive maps, `KHR_materials_emissive_strength`, `MASK` and `BLEND`, `doubleSided`, sampler wrap modes,
-     mipmaps and compression, and `COLOR_0` multiplied into the base colour. This includes the dark-metal fix: a model
+     mipmaps and compression, and `COLOR_0` multiplied into the base color. This includes the dark-metal fix: a model
      that kept its metal amount in a texture with `metallicFactor` 1 no longer renders as dark solid metal.
      `materialOverrides` keep their 2.3.1 meaning (every field applied, defaults included).
    - **`lighting.receiveShadows`** works. Left at its default `true`, nothing changes; set to `false`, the item stops
@@ -93,7 +93,7 @@ loads as it did on 2.3.1. The exact lines are in the policy below.
    the named nodes of section 16 (`bulbs.`, `light.`, `fx.`, `state.`) and the special materials (`glass`, `water`,
    `ice`, `flame`, `extras.sdShader`, `KHR_materials_transmission`) are ignored, and the model is merged into one mesh
    as on 2.3.1 unless it is animated.
-4. Format 2 never changes the JSON type or the meaning of a format 1 field. There are two differences in behaviour: in
+4. Format 2 never changes the JSON type or the meaning of a format 1 field. There are two differences in behavior: in
    `materialOverrides`, a format 2 field left out leaves the glTF material's value alone (section 4); and
    `sounds.placement` and `sounds.interaction` are played only in format 2 (policy 3).
 5. In a format 2 manifest, SuperDecor 2.4.0 logs one warning per pack that lists unknown fields (up to ten), to catch
@@ -120,9 +120,9 @@ saves, and a save made on 2.3.1 then drops those items.
 ## 2. Conventions
 
 - **Vectors** are `[x, y, z]` arrays of numbers.
-- **Colours** are `"#RRGGBB"` or `"#RRGGBBAA"` hex strings.
+- **Colors** are `"#RRGGBB"` or `"#RRGGBBAA"` hex strings.
 - **Paths** (`model`, `icon`, sound files, cue files, cookies) are relative to the pack root, with forward slashes.
-- **Units:** metres, seconds, degrees, and candela for light intensity (section 6).
+- **Units:** meters, seconds, degrees, and candela for light intensity (section 6).
 - **Names:** clip, node, material, group and style names are matched without regard to case. The glTF names SuperDecor
   looks for are made of parts separated by dots (`bulbs.tree`, `state.7.open`); parts after the ones a convention
   uses are ignored, so Blender's `.001` on duplicated objects and counters such as `light.a.3` do no harm. Group, style
@@ -200,7 +200,7 @@ These fields are valid in both formats and keep their meaning in format 2.
 | `icon` | string | `""` | PNG. Without one, a placeholder is shown |
 | `textures` | string[] | `[]` | Loose textures only; a `.glb` carries its own |
 | `transform.scale` | vector | `[1,1,1]` | |
-| `transform.offset` | vector | `[0,0,0]` | Metres |
+| `transform.offset` | vector | `[0,0,0]` | Meters |
 | `transform.rotation` | vector | `[0,0,0]` | Degrees |
 | `placement.tags` | string[] | `["Floor","Ground"]` | Passed to the game's own placing tags. For walls, ceilings and tables use `placement.surface` (section 13) |
 | `placement.isWalkable` | bool | `false` | `true`: the player walks through the item and other decor can still stand on it, and shoppers and passers-by walk over it. With `collision.mode` `meshExact` it falls back to a convex collider. `false`: from SuperDecor 2.4.0 shoppers and passers-by walk around each part of the item that is solid between 0.15 m and 2 m above its base, at the item's placed size (so they walk through an arch's opening and under anything higher); a low, wide item, under 0.1 m tall and at least four times as wide or deep as it is tall, such as a rug, is walked over either way |
@@ -246,24 +246,24 @@ folder; the log names each zip it finds. To remove a pack, delete its folder. (S
 
 ## 4. Materials from the glTF file (every format)
 
-From SuperDecor 2.4.0, every pack's `.glb` materials are read in full. SuperDecor 2.3.1 read only the base colour, its
+From SuperDecor 2.4.0, every pack's `.glb` materials are read in full. SuperDecor 2.3.1 read only the base color, its
 texture, `metallicFactor` and `roughnessFactor`; a model that kept its metal amount in a texture with `metallicFactor` 1
 rendered as dark solid metal. That is fixed. Packs that worked around it with an override keep working.
 
 | glTF | What SuperDecor does |
 |---|---|
-| `baseColorFactor`, `baseColorTexture` | Base colour |
+| `baseColorFactor`, `baseColorTexture` | Base color |
 | `metallicFactor`, `roughnessFactor`, `metallicRoughnessTexture` | Blue channel is metal, green is roughness, each multiplied by its factor |
 | `normalTexture` with `scale` | Normal map (OpenGL convention, green up, as Blender exports) |
 | `occlusionTexture` with `strength` | Ambient occlusion from the red channel |
 | `emissiveFactor`, `emissiveTexture`, `KHR_materials_emissive_strength` | Glow. Strength above 1 makes bulbs brighter than white. Bloom exists only on the game's High quality *(observed: HDR is on at High only)*; halos (section 7) make bulbs read on the other levels |
 | `alphaMode` `OPAQUE` | Solid |
 | `alphaMode` `MASK` with `alphaCutoff` (default 0.5) | Cut-out: pine needles, tinsel, holly |
-| `alphaMode` `BLEND` | See-through. Drawn after the solid scene. In the light studies, glass baubles, a snow globe and an ice block looked the same with 16 to 160 real lights in view, on High and Low (judged from photos) |
+| `alphaMode` `BLEND` | See-through. Drawn after the solid scene. In the light studies, glass ornaments, a snow globe and an ice block looked the same with 16 to 160 real lights in view, on High and Low (judged from photos) |
 | `doubleSided` | Both faces drawn, each lit from its own side (with SuperDecor's shader bundle; without it the back faces of glossy materials look pale) |
 | Sampler `wrapS`, `wrapT` | `REPEAT`, `CLAMP_TO_EDGE`, `MIRRORED_REPEAT` |
-| Sampler filters | Honoured; mipmaps are always built, and textures are compressed when they load |
-| `COLOR_0` | Multiplied into the base colour (needle and bulb variation) |
+| Sampler filters | Honored; mipmaps are always built, and textures are compressed when they load |
+| `COLOR_0` | Multiplied into the base color (needle and bulb variation) |
 | `KHR_materials_transmission`, `KHR_materials_ior` | Glass (section 4, "Special materials"); format 2 only |
 
 Textures are PNG or JPEG, inside the `.glb` or next to it. All maps use the first UV set (`TEXCOORD_0`). Not supported:
@@ -294,10 +294,10 @@ otherwise take the defaults below.
 | `sdShader` | `shaderName` | Use | Settings |
 |---|---|---|---|
 | `lit` | none | The normal material (default) | none |
-| `glass` | `SuperDecor/Glass` | Baubles that reflect the store, the snow globe's dome | Tint from the base colour, smoothness from roughness, `ior` from `KHR_materials_ior` (default 1.5), `extras.sdDistortion` 0 to 1 (default 0: reflects only; above 0 bends the view behind it) |
-| `water` | `SuperDecor/Water` | Snow-globe water | Tint from the base colour, `extras.sdDistortion` (default 0.3) |
-| `ice` | `SuperDecor/Ice` | Ice sculptures, the village pond | Tint from the base colour, `extras.sdFrost` 0 to 1 (default 0.4), normal map honoured |
-| `flame` | `SuperDecor/Flame` | Candles, the fireplace | The emissive or base colour texture as the flame; `extras.sdFlipbook` `[columns, rows, framesPerSecond]` for a flipbook (default one frame, moved by the shader) |
+| `glass` | `SuperDecor/Glass` | Ornaments that reflect the store, the snow globe's dome | Tint from the base color, smoothness from roughness, `ior` from `KHR_materials_ior` (default 1.5), `extras.sdDistortion` 0 to 1 (default 0: reflects only; above 0 bends the view behind it) |
+| `water` | `SuperDecor/Water` | Snow-globe water | Tint from the base color, `extras.sdDistortion` (default 0.3) |
+| `ice` | `SuperDecor/Ice` | Ice sculptures, the village pond | Tint from the base color, `extras.sdFrost` 0 to 1 (default 0.4), normal map honored |
+| `flame` | `SuperDecor/Flame` | Candles, the fireplace | The emissive or base color texture as the flame; `extras.sdFlipbook` `[columns, rows, framesPerSecond]` for a flipbook (default one frame, moved by the shader) |
 
 Glass, water, ice and flame are see-through or glowing and are drawn after the solid scene. Opaque SuperDecor shaders
 write into the game's deferred lighting like the game's own materials *(observed: the game renders deferred on every
@@ -310,19 +310,19 @@ quality level)*.
 | `materialIndex` | int | `0` | The material slot to change |
 | `materialName` | string | `""` | **Format 2.** The glTF material's name. When set, it is used instead of `materialIndex`, and every material with that name changes |
 | `shaderName` | string | `"Standard"` | `Standard` keeps the current shader; the names in the table above pick a SuperDecor shader |
-| `baseColor` | colour | `#FFFFFFFF` | |
+| `baseColor` | color | `#FFFFFFFF` | |
 | `baseTexture` | string | `""` | Loose texture path |
 | `metallic` | float | `0.0` | |
 | `smoothness` | float | `0.5` | |
 | `normalMap` | string | `""` | Loose texture path |
 | `normalStrength` | float | `1.0` | |
-| `emissiveColor` | colour | none | **Format 2.** Replaces the glow colour |
+| `emissiveColor` | color | none | **Format 2.** Replaces the glow color |
 | `emissiveTexture` | string | none | **Format 2.** Loose texture path |
 | `emissiveStrength` | float | none | **Format 2.** 0 to 100 |
 
 In format 1, every field is applied, with its default when left out, as in 2.3.1. In format 2, only the fields the entry
 contains are applied; the others keep the glTF material's values. One model with several items, each with its own
-override (for example eight bauble finishes or warm white and multicolour strings), is the way to make variants.
+override (for example eight ornament finishes or warm white and multicolor strings), is the way to make variants.
 
 ---
 
@@ -459,9 +459,9 @@ with a warning.
   light of 10 W becomes a Unity light of intensity 10. `K` is one framework constant: **`K = 1`**, from two light
   studies. On the Low quality level, which has no post-processing, the game's photos of a reference spot light on
   the road match a Blender render of it on the road's albedo within about 0.3 EV in the light's pool (the diffuse model
-  within 0 to 13 %); on Medium and High the game's colour grade comes on top, for decor and the store alike. To match the
+  within 0 to 13 %); on Medium and High the game's color grade comes on top, for decor and the store alike. To match the
   game, a Blender render needs +5.30 EV (log2 of 4π²) plus the game's +0.3 post exposure. Packs never carry `K`.
-- **Colour** is linear RGB as glTF defines it; SuperDecor converts it for Unity.
+- **Color** is linear RGB as glTF defines it; SuperDecor converts it for Unity.
 - **Range:** the glTF `range` when present; otherwise the item's `lights.defaultRange`. Capped at 20 m.
 - **Spot cones:** `outerConeAngle` and `innerConeAngle` (glTF half angles, defaults π/4 and 0) become Unity's full spot
   angle and inner spot angle. A spot shines down its node's −Z axis, as in Blender and glTF.
@@ -482,7 +482,7 @@ The game's street lamps are spot lights of intensity 20 and range 10 m *(observe
 | 1,087 | 20 W | 20 | 1 | 3 m | As bright as a street lamp |
 
 The fifth column assumes light falls with the square of the distance, as URP's point and spot lights do until they fade
-out towards their range *(seen in the light studies within about 0.3 EV near the light; farther out a spot's pool falls
+out toward their range *(seen in the light studies within about 0.3 EV near the light; farther out a spot's pool falls
 off faster, at the edge of its cone)*: at the distance shown, the decor light is as bright on a surface as
 a street lamp at 3 m. Real lights add to the bulbs' glow and halos (section 7), which carry most of what a player sees
 from a distance.
@@ -497,7 +497,7 @@ from a distance.
 | `lights.priority` | int | `50` | 0 to 100 | When too many lights are near, the lowest priority goes off first, then the farthest |
 | `lights.shadows` | bool | `false` | | May cast shadows. Only the nearest few lights that may cast shadows get them |
 | `lights.intensityScale` | float | `1.0` | 0 to 10 | Multiplies every light of the item |
-| `lights.defaultRange` | float | `4.0` | 0.1 to 20 | Range in metres for lights whose glTF has none |
+| `lights.defaultRange` | float | `4.0` | 0.1 to 20 | Range in meters for lights whose glTF has none |
 | `lights.nodes` | object[] | `[]` | | Settings for single lights, below |
 
 Schedules:
@@ -522,7 +522,7 @@ With every schedule, the item's own switch (`toggleLights`) and the master switc
 | `intensityScale` | float | `1.0` | Multiplies the item's scale |
 | `range` | float | glTF's | Overrides the glTF range |
 | `group` | string | from the name | Bulb group whose pattern this light follows (section 7) |
-| `cookie` | string | `""` | Spot lights only: a greyscale PNG (white lets light through), square, 256 to 1024 px, projected as a pattern |
+| `cookie` | string | `""` | Spot lights only: a grayscale PNG (white lets light through), square, 256 to 1024 px, projected as a pattern |
 | `cookieSpin` | float | `0` | Degrees per second the pattern turns around the spot's axis. A turning node does the same |
 
 Cookies:
@@ -534,8 +534,8 @@ Cookies:
   packs every cookie in view into one atlas per frame, and on Low a 512 px atlas holds a single 512 px cookie, so two
   different cookies in view are drawn at half size there *(inferred from URP's code)*. Reuse one file per pattern and
   keep projectors few.
-- **What SuperDecor reads from the image.** A colour PNG is reduced to its grey value, and a transparent pixel blocks
-  the light. The light's own colour tints the pattern.
+- **What SuperDecor reads from the image.** A color PNG is reduced to its gray value, and a transparent pixel blocks
+  the light. The light's own color tints the pattern.
 - **Refused with one warning, the light shining as a plain spot:** a file that is missing or not a PNG, an image that is
   not square or not 256 to 1024 px, and a cookie on a point light.
 - **The spin** turns the spot light about its own beam while the light is on, so the pattern turns on the surface at
@@ -616,20 +616,20 @@ lantern's paper): anything that should glow only when the lights are on goes int
   `TEXCOORD_1`, and a float Point attribute named `_BULB_INDEX` is written with Attributes on. A single bulb model for a light string
   (`string_c9_bulb.glb`, section 14) carries neither and needs neither: SuperDecor numbers the bulbs it places along
   the wire.
-- **Colour circuit** (for `channelBlink` and `colorCycle`): an optional float attribute `_BULB_CHANNEL` (0 to 7); else
-  the group's `channel` field; else the bulb's number modulo the group's `channels`. A multicolour string can be one
-  group with circuits, or one group per colour (groups `a` to `e`, each with its own `channel` 0 to 4 and the same
+- **Color circuit** (for `channelBlink` and `colorCycle`): an optional float attribute `_BULB_CHANNEL` (0 to 7); else
+  the group's `channel` field; else the bulb's number modulo the group's `channels`. A multicolor string can be one
+  group with circuits, or one group per color (groups `a` to `e`, each with its own `channel` 0 to 4 and the same
   `patterns` list; `nextPattern` steps them together).
-- **The bulb's colour**, which its halo and the real lights that follow it take: the emissive colour of the bulb's
+- **The bulb's color**, which its halo and the real lights that follow it take: the emissive color of the bulb's
   material after `materialOverrides` (emissive factor times emissive strength; the emissive texture is not read for
-  this), divided by its brightest channel so that only its hue counts; or, when that colour is black, the material's
-  base colour factor as it is. When a bulb has several materials, the first one that glows decides. When the mesh has
-  `COLOR_0`, the bulb's average vertex colour multiplies in, and the bulb's own glow is tinted by its vertex colours in
+  this), divided by its brightest channel so that only its hue counts; or, when that color is black, the material's
+  base color factor as it is. When a bulb has several materials, the first one that glows decides. When the mesh has
+  `COLOR_0`, the bulb's average vertex color multiplies in, and the bulb's own glow is tinted by its vertex colors in
   the same way, so glow, halo and light match. Emissive strength therefore sets how bright the bulb itself glows, not
-  the colour or brightness of its halo and lights (those come from `halo.strength` and the light's intensity). A
-  material with no emissive colour does not glow (unless the group has `colors`), but its halo and lights still take its
-  base colour. `halo.color` and `light.color` replace the colour when set.
-- Colour variants can share one model and recolour by override (section 4, `materialOverrides[]`). An override reaches
+  the color or brightness of its halo and lights (those come from `halo.strength` and the light's intensity). A
+  material with no emissive color does not glow (unless the group has `colors`), but its halo and lights still take its
+  base color. `halo.color` and `light.color` replace the color when set.
+- Color variants can share one model and recolor by override (section 4, `materialOverrides[]`). An override reaches
   a bulb material only through `materialName`: on an item with bulb groups, `materialIndex` counts the item's other
   parts only.
 - The material is opaque; its glow is driven by the pattern. Bulb meshes are not part of the item's collider, except in
@@ -649,20 +649,20 @@ lantern's paper): anything that should glow only when the lights are on goes int
 | `seed` | int | `0` | | Changes the random patterns |
 | `minLevel` | float | `0.0` | 0 to 1 | Brightness of a bulb a pattern has turned "off" |
 | `emission` | float | `1.0` | 0 to 100 | Multiplies the bulb material's glow |
-| `channels` | int | `1` | 1 to 8 | Colour circuits, for `channelBlink` and `colorCycle` |
-| `channel` | int | none | 0 to 7 | The circuit of every bulb in the group, for one group per colour |
-| `colors` | colour[] | none | up to 8 | Palette for `colorCycle`; absent, and under every other pattern, the bulbs keep their own colours |
+| `channels` | int | `1` | 1 to 8 | Color circuits, for `channelBlink` and `colorCycle` |
+| `channel` | int | none | 0 to 7 | The circuit of every bulb in the group, for one group per color |
+| `colors` | color[] | none | up to 8 | Palette for `colorCycle`; absent, and under every other pattern, the bulbs keep their own colors |
 | `period` | int | `4` | 2 to 64 | For `chase`: bulbs per repeat |
 | `cue` | string | `""` | | Track name in a light show (section 8); empty: the track named by the group's `id` |
 | `lightsEvery` | int | `0` | 0 to 400 | One real light per this many bulbs; 0 for none |
 | `light.intensity` | float | `50` | 0 to 10000 | Candela per generated light |
-| `light.range` | float | `2.0` | 0.1 to 20 | Metres |
-| `light.color` | colour | the bulb's | | |
+| `light.range` | float | `2.0` | 0.1 to 20 | Meters |
+| `light.color` | color | the bulb's | | |
 | `light.shadows` | bool | `false` | | |
 | `light.priority` | int | item's | 0 to 100 | |
-| `halo.size` | float | `0` | 0 to 2 | Halo diameter in metres; 0 for no halo. Minis about 0.04, C9 about 0.12 |
+| `halo.size` | float | `0` | 0 to 2 | Halo diameter in meters; 0 for no halo. Minis about 0.04, C9 about 0.12 |
 | `halo.strength` | float | `1.0` | 0 to 4 | |
-| `halo.color` | colour | the bulb's | | |
+| `halo.color` | color | the bulb's | | |
 
 ### Patterns
 
@@ -674,19 +674,19 @@ lantern's paper): anything that should glow only when the lights are on goes int
 | `fade` | The whole group fades down and up together |
 | `colorCycle` | Every bulb steps through `colors`, each channel a step apart |
 | `flicker` | Candle-like unsteady glow, a little different per bulb |
-| `channelBlink` | Each colour channel blinks on its own timer, like classic multicolour sets |
+| `channelBlink` | Each color channel blinks on its own timer, like classic multicolor sets |
 | `show` | Follows the `cue` track of a light show (section 8); `steady` when no show is running |
 
 ### How the patterns are computed
 
-Every pattern is a function of time, the bulb's number, its colour channel, and the group's `speed`, `seed`,
+Every pattern is a function of time, the bulb's number, its color channel, and the group's `speed`, `seed`,
 `period`, `channels` and `minLevel`. The bulbs' glow, the halos and the real lights all use the same function, so they
 stay in step.
 
 - **Time.** The pattern clock runs in seconds and starts again at 0 every 1024 seconds (about 17 minutes). The group's
   `speed` multiplies it: at `speed` 2 everything runs twice as fast. At `speed` 1 every pattern fits a whole number of
   times into 1024 seconds (a `chase` when its `period` is 2, 4, 8, 16, 32 or 64, a `colorCycle` when it has 1, 2, 4 or 8
-  colours), so the restart cannot be seen. Otherwise a pattern may jump once at the restart.
+  colors), so the restart cannot be seen. Otherwise a pattern may jump once at the restart.
 - **Level.** A pattern gives each bulb a level from 0 to 1, then SuperDecor maps it onto `minLevel` to 1:
   `level = minLevel + (1 − minLevel) × value`. So `minLevel` 0.2 keeps "off" bulbs at a fifth of their glow.
 - **Random patterns** (`twinkle`, `flicker`, the timers of `channelBlink`) take their randomness from a hash of the
@@ -702,9 +702,9 @@ without its sign, and `smooth(u) = 3u² − 2u³` is an S curve from 0 to 1.
 | `twinkle` | Time is cut into one second slots, shifted per bulb so bulbs do not change slot together. In each slot a bulb dips with a chance of 1 in 4. A dip dims the bulb smoothly to its lowest point in the middle of the slot and back, by 55% to 100% of the way to `minLevel` (random per dip): `value = 1 − depth × smooth(1 − abs(2p − 1))`, where `p` is how far through the slot the bulb is |
 | `chase` | The chase steps 4 times a second. At step `n`, bulb `b` is on when `b mod period = n mod period`, and every other bulb is at `minLevel`. So one bulb in every `period` is lit, and the lit bulb moves one bulb further along the string each step, in the order the bulbs are numbered |
 | `fade` | The whole group breathes together once every 4 seconds: `value = smooth(abs(2 × frac(s / 4) − 1))`. Full at 0 s, `minLevel` at 2 s, full again at 4 s |
-| `colorCycle` | Brightness stays at 1. The colour steps through `colors` every 2 seconds, and each channel is one colour ahead of the channel before it: colour number `(floor(s / 2) + channel) mod (number of colours)` |
+| `colorCycle` | Brightness stays at 1. The color steps through `colors` every 2 seconds, and each channel is one color ahead of the channel before it: color number `(floor(s / 2) + channel) mod (number of colours)` |
 | `flicker` | A candle: two smooth random wobbles mixed together, a fast one with a new random target 10 times a second (60%) and a slow one 2.5 times a second (40%). The level stays between 55% and 100% of the way from `minLevel` to 1, so a flickering bulb never goes out. Each bulb flickers on its own |
-| `channelBlink` | Each channel blinks on its own timer: channel `c` blinks `(12 − c) / 16` times a second (channel 0 every 1.33 s, channel 7 every 3.2 s), on for the first half of each blink and at `minLevel` for the second half. The timers start at random points set by `seed`. Every bulb on one channel blinks together, so a five channel string shows five colours drifting in and out of step |
+| `channelBlink` | Each channel blinks on its own timer: channel `c` blinks `(12 − c) / 16` times a second (channel 0 every 1.33 s, channel 7 every 3.2 s), on for the first half of each blink and at `minLevel` for the second half. The timers start at random points set by `seed`. Every bulb on one channel blinks together, so a five channel string shows five colors drifting in and out of step |
 | `show` | The level of the group's `cue` track in a running light show (section 8). With no show running, the same as `steady` |
 
 `speed` 1 gives the times in the table; `speed` 0.5 makes each of them twice as long. Pattern names and fields will not
@@ -712,10 +712,10 @@ change.
 
 ### Real lights follow the pattern
 
-A group with `lightsEvery` N gets one point light per N bulbs. Light k sits at the centre of the bulb at position
+A group with `lightsEvery` N gets one point light per N bulbs. Light k sits at the center of the bulb at position
 `k × N + floor(N / 2)` in the group's bulb order (counting from 0, node by node, then by bulb number; the last bulb if
-that is past the end). It takes that bulb's pattern level and, unless `light.color` is set, that bulb's colour. So a
-chasing string's lights chase, and on a multicolour string each light takes the colour of the bulb it stands for. A
+that is past the end). It takes that bulb's pattern level and, unless `light.color` is set, that bulb's color. So a
+chasing string's lights chase, and on a multicolor string each light takes the color of the bulb it stands for. A
 light authored in the `.glb` joins a group through its name (`light.<group>`, for example `light.a.3`) or
 `lights.nodes[].group`; it then follows the level and color of the group's bulb nearest to it (found once when the
 model loads). Under `colorCycle` such a light also takes the palette color its bulb shows, step by step, at full
@@ -729,14 +729,14 @@ light of a street lamp at night, so give them a glow or a `minLevel` if they mus
 
 ### Halos
 
-A halo is a soft glow facing the camera, one per bulb, built by SuperDecor from the bulb centres (one draw per bulb
-node). It follows the bulb's pattern level and colour and is hidden when the lights are off. Halos are see-through and
+A halo is a soft glow facing the camera, one per bulb, built by SuperDecor from the bulb centers (one draw per bulb
+node). It follows the bulb's pattern level and color and is hidden when the lights are off. Halos are see-through and
 need no real light, so they cost little even for hundreds of bulbs, and they make bulbs read on Low and Medium, where
-there is no bloom. A halo never counts towards the item's size when it is placed.
+there is no bloom. A halo never counts toward the item's size when it is placed.
 
 Patterns and halos need SuperDecor's shader bundle. Without it the bulbs keep their glTF material: a steady glow that
 `COLOR_0` does not tint and `lights.schedule` does not switch. They get no halos, and their real lights stay steady and
-take the bulb's colour without `COLOR_0`; those lights still follow the schedule.
+take the bulb's color without `COLOR_0`; those lights still follow the schedule.
 
 ---
 
@@ -754,7 +754,7 @@ style's `id`, and its place for the radius is its first point.
 | `show.music` | string | required | | Name of a clip in `sounds.clips` (section 10) |
 | `show.cues` | string | required | | Path to the cue file |
 | `show.channel` | string | `"default"` | | |
-| `show.radius` | float | `20` | 1 to 60 | Metres. When two controllers on a channel reach a group, the nearer one drives it |
+| `show.radius` | float | `20` | 1 to 60 | Meters. When two controllers on a channel reach a group, the nearer one drives it |
 | `show.schedule` | string | `"manual"` | `always`, `dusk`, `storeOpen`, `duskWhileOpen`, `manual` | When the show runs by itself; `manual` means only by the `toggleMusic` action |
 | `show.loop` | bool | `true` | | Start again at the end |
 
@@ -820,8 +820,8 @@ need no manifest entry.
 | `preset` | string | required | see below | |
 | `rate` | float | `1.0` | 0 to 4 | Times the preset's rate |
 | `size` | float | `1.0` | 0.1 to 10 | Times the preset's particle size |
-| `color` | colour | preset's | | |
-| `volume` | vector | `[0.3, 0.3, 0.3]` | up to 5 m per axis | Box centred on the node that the particles stay in (`flurry`) or start in (`sparkle`): its full size in metres per axis at item scale 1 (not a half extent), so `[0.3, 0.3, 0.3]` is a 30 cm cube |
+| `color` | color | preset's | | |
+| `volume` | vector | `[0.3, 0.3, 0.3]` | up to 5 m per axis | Box centered on the node that the particles stay in (`flurry`) or start in (`sparkle`): its full size in meters per axis at item scale 1 (not a half extent), so `[0.3, 0.3, 0.3]` is a 30 cm cube |
 | `insideGlass` | bool | `false` | | Draw after the item's glass so flakes show inside a globe *(seen in game: the flakes swirl inside the glass)* |
 | `when` | string | `"always"` | `always`, `lightsOn`, `running` | `lightsOn`: while the item's lights are on, that is its `lights.schedule`, the master switch (when it follows it) and its own switch together; `running`: while a `toggleRun` action is on (section 11) |
 | `burst.action` | string | none | | An action that fires a burst (`shake`) |
@@ -879,7 +879,7 @@ Clip definition:
 |---|---|---|---|---|
 | `file` | string | required | | |
 | `volume` | float | `1.0` | 0 to 1 | |
-| `minDistance` | float | `1.0` | 0.1 to 50 | Full volume within this distance, in metres |
+| `minDistance` | float | `1.0` | 0.1 to 50 | Full volume within this distance, in meters |
 | `maxDistance` | float | `15.0` | 1 to 100 | Silent beyond this distance |
 | `loop` | bool | `false` | | For the music of `toggleMusic`: `true` repeats until the next press, `false` plays once and the next press starts it again. `toggleRun`'s sound and the ambient sound loop whatever this says (section 11) |
 | `bus` | string | `"sfx"` | `sfx`, `music` | Follows the game's sound effects volume or its music volume, and the master volume |
@@ -917,7 +917,7 @@ fixed list and packs do not write prompt text.
 | `masterLights` | Switch all decor lights | Turns the master switch for all decor lights that follow it. Saved with the store |
 
 A clip an action or a day state plays wins over the idle clip (`animation.clip`) on every node property both of them
-move, while it plays and while it holds its pose afterwards, so an idle loop does not undo a wind-up or an open door.
+move, while it plays and while it holds its pose afterward, so an idle loop does not undo a wind-up or an open door.
 Between two such clips, the one playing wins, and of two holding their poses, the one played last.
 
 ### How the player runs an action
@@ -1009,7 +1009,7 @@ should say so.
 
 ### In the `.glb`
 
-| Name | Kind | Behaviour |
+| Name | Kind | Behavior |
 |---|---|---|
 | `state.<n>.open` | node | Shown only when the state is at least n |
 | `state.<n>.closed` | node | Shown only when the state is below n |
@@ -1034,7 +1034,7 @@ because the tags go straight into the game's placing code.
 
 ### Pivots and the forward axis
 
-Build every model in Blender with **+Z up** and its **front facing −Y** (towards the viewer in Blender's Front view).
+Build every model in Blender with **+Z up** and its **front facing −Y** (toward the viewer in Blender's Front view).
 The exporter turns that into glTF's +Y up and +Z front, and SuperDecor handles the rest. The object origin is the pivot:
 
 | Surface | Pivot (object origin) | Orientation | Placed on |
@@ -1070,19 +1070,19 @@ string in the tool.
 |---|---|---|---|---|
 | `id` | string | required | | |
 | `kind` | string | `"bulbs"` | `bulbs`, `segments`, `icicle` | `segments`: a repeated mesh along the wire (garland, tinsel) |
-| `bulbModel` | string | required for `bulbs`, `icicle` | | One bulb `.glb`: origin at the socket where it meets the wire, the bulb body along Blender +Z, Blender +Y along the wire ("Axes" below). Each bulb colour multiplies both the base colour and the emissive colour factor of every glowing material of the bulb model (a material whose emissive factor is not black, or that has an emissive texture); emissive strength and an emissive texture apply as usual, so a greyscale hot-core texture works. Build the glowing material white (base colour and emissive factor 1, 1, 1) and each bulb shows its colour as given, as coloured glass by day and as glow at night; other materials (the socket) keep theirs. Halos and the lights that follow string bulbs take the resulting colour, as in section 7. Lights, named nodes and animation inside it are ignored: the style's fields drive the glow, the real lights and the halos |
+| `bulbModel` | string | required for `bulbs`, `icicle` | | One bulb `.glb`: origin at the socket where it meets the wire, the bulb body along Blender +Z, Blender +Y along the wire ("Axes" below). Each bulb color multiplies both the base color and the emissive color factor of every glowing material of the bulb model (a material whose emissive factor is not black, or that has an emissive texture); emissive strength and an emissive texture apply as usual, so a grayscale hot-core texture works. Build the glowing material white (base color and emissive factor 1, 1, 1) and each bulb shows its color as given, as colored glass by day and as glow at night; other materials (the socket) keep theirs. Halos and the lights that follow string bulbs take the resulting color, as in section 7. Lights, named nodes and animation inside it are ignored: the style's fields drive the glow, the real lights and the halos |
 | `bulbAim` | string | `"down"` | `down`, `up`, `alternate` | Which way bulbs point from the wire: `down` hangs them below it, `up` stands them above it, `alternate` gives bulb 0 down, bulb 1 up, and so on ("Axes" below) |
-| `bulbColors` | colour[] | `["#FFD2A0FF"]` | 1 to 8 | Warm white by default |
+| `bulbColors` | color[] | `["#FFD2A0FF"]` | 1 to 8 | Warm white by default |
 | `colorOrder` | string | `"repeat"` | `repeat`, `random` | `random` uses a fixed seed per string, so it looks the same after loading |
-| `spacing` | float | `0.30` | 0.05 to 2 | Metres between bulbs (C9 and C7 about 0.30, minis about 0.10). Not used by an `icicle` style, whose bulbs follow `icicle.dropSpacing` and `icicle.bulbSpacing` |
+| `spacing` | float | `0.30` | 0.05 to 2 | Meters between bulbs (C9 and C7 about 0.30, minis about 0.10). Not used by an `icicle` style, whose bulbs follow `icicle.dropSpacing` and `icicle.bulbSpacing` |
 | `wire.diameter` | float | `0.006` | 0 to 0.05 | 0 for no wire |
-| `wire.color` | colour | `#1E3A1EFF` | | Green; white sets use white |
-| `segmentModel` | string | required for `segments` | | One segment `.glb`: origin on the wire's centre line at the segment's start, running along Blender +Y to `(0, segmentLength, 0)`, Blender +Z its up ("Axes" below). Lights, named nodes and animation inside it are ignored |
-| `segmentLength` | float | `0.5` | 0.05 to 5 | Metres along Blender +Y that one segment model covers |
+| `wire.color` | color | `#1E3A1EFF` | | Green; white sets use white |
+| `segmentModel` | string | required for `segments` | | One segment `.glb`: origin on the wire's center line at the segment's start, running along Blender +Y to `(0, segmentLength, 0)`, Blender +Z its up ("Axes" below). Lights, named nodes and animation inside it are ignored |
+| `segmentLength` | float | `0.5` | 0.05 to 5 | Meters along Blender +Y that one segment model covers |
 | `sag` | float | `0.05` | 0 to 0.5 | Sag at the middle as a share of the span; the player can change it in the tool |
-| `icicle.dropSpacing` | float | `0.10` | 0.05 to 1 | Metres between drops along the line |
+| `icicle.dropSpacing` | float | `0.10` | 0.05 to 1 | Meters between drops along the line |
 | `icicle.dropLengths` | float[] | `[0.15, 0.3, 0.45]` | 0.05 to 2 | Drop lengths, repeated in order |
-| `icicle.bulbSpacing` | float | `0.10` | 0.03 to 1 | Metres between bulbs along each drop; a drop of length d carries floor(d / bulbSpacing) + 1 bulbs, the first on the line |
+| `icicle.bulbSpacing` | float | `0.10` | 0.03 to 1 | Meters between bulbs along each drop; a drop of length d carries floor(d / bulbSpacing) + 1 bulbs, the first on the line |
 | `pattern`, `patterns`, `speed`, `seed`, `minLevel`, `emission`, `channels`, `colors`, `period`, `cue` | | | | As in bulb groups (section 7) |
 | `lightsEvery` | int | `0` | 0 to 400 | One real light every this many bulbs. 1 gives every bulb a small spot on the wall behind it (with `light.intensity` about 3 and `light.range` about 0.6 m); for a light every 2 m with C9 at 0.30 m, use 7 |
 | `light`, `halo` | | | | As in bulb groups |
@@ -1133,7 +1133,7 @@ A built string, seen from the side (T runs left to right)
 
          ( )      ( )      ( )      bulbAim "up": each bulb's +Z on +N
           |        |        |
-  start --o--------o--------o-----> T, towards the end of the string
+  start --o--------o--------o-----> T, toward the end of the string
           |        |        |
          ( )      ( )      ( )      bulbAim "down": each bulb's +Z on −N
   bulbAim "alternate": bulb 0 down, bulb 1 up, bulb 2 down, ...
@@ -1154,7 +1154,7 @@ The exporter writes a Blender point (x, y, z) as glTF (x, z, −y); SuperDecor's
 up at (x, z, y) in the model's space in the game. In Unity terms, a bulb's rotation on the string is
 `Quaternion.LookRotation(T, A)` with A = −N or +N.
 
-- **Bulbs** sit at distance i × `spacing` from the start (bulb i), on the wire's centre line.
+- **Bulbs** sit at distance i × `spacing` from the start (bulb i), on the wire's center line.
 - **Segments** are laid end to end from the start and bent to follow the wire: a point at Blender (x, y, z) of a segment
   goes to the point of the wire at distance (segment start + y × stretch), moved x across the wire and z along N. The
   count is max(1, round(length / `segmentLength`)) and the stretch is length / (count × `segmentLength`), so the last
@@ -1178,7 +1178,7 @@ up at (x, z, y) in the model's space in the game. In Unity terms, a bulb's rotat
 
 ### Spiral bounds
 
-A tree is a cone, so a spiral winds on a cone, not a cylinder. The cone is a format 2 object of four numbers in metres,
+A tree is a cone, so a spiral winds on a cone, not a cylinder. The cone is a format 2 object of four numbers in meters,
 measured in the model as exported:
 
 | Field | Type | Default | Range | Notes |
@@ -1201,7 +1201,7 @@ Where the cone comes from, first match wins:
 3. **Neither:** a cylinder fitted to the target's bounding box (radius half its larger horizontal size, from its bottom
    to its top), or 0.3 m wide and 1.5 m high on a bare point.
 
-The string runs from the bottom ring upwards until `maxLength` is used or the top ring is reached. The tool starts with
+The string runs from the bottom ring upward until `maxLength` is used or the top ring is reached. The tool starts with
 the turn spacing at which a full-length string just reaches the top ring (between 1 and 40 turns); a string too short to
 reach the top at one turn stops partway up. The player changes the spacing with the scroll wheel. A cone in a `.glb` (a pair of named nodes) is not part of the format: an empty
 node cannot carry a radius without custom properties, and one place for the numbers keeps the generator and the
@@ -1256,9 +1256,9 @@ What the player sees in SuperDecor 2.4.0's Shop:
 - **One card per group,** with the number of variants in its corner ("3 options"). The card stands for the group
   with the first variant that the category, search and pack filters let through, in the Shop's current sort order:
   its picture, name and price are on the card. A search that matches only one variant's name still finds the group.
-- **A choice in the detail panel:** a button per variant, in the order the manifest lists them, labelled by
+- **A choice in the detail panel:** a button per variant, in the order the manifest lists them, labeled by
   `variantLabel`. Picking one shows that variant's picture, name, price and description; **Add to cart** buys the
-  chosen one. Give every variant a name that reads well on its own (for example "Glass Bauble, Red"), because the
+  chosen one. Give every variant a name that reads well on its own (for example "Glass Ornament, Red"), because the
   cart, the box and the game's furniture list show the name, not the label.
 - Groups are per pack: two packs with the same group name show two cards. Leading and trailing spaces in the group
   name are ignored; otherwise names must match exactly.
@@ -1394,5 +1394,5 @@ internal names.
 - [ ] Trees and anything else meant to be wound by a spiral string carry `spiralBounds` (section 14).
 - [ ] Lights were exported with Lighting Mode Standard; bulbs carry their number in `TEXCOORD_1` or `_BULB_INDEX`.
 - [ ] Sounds are mono OGG or WAV at 48 kHz.
-- [ ] Vectors are `[x, y, z]`; colours are `"#RRGGBB"` or `"#RRGGBBAA"`.
+- [ ] Vectors are `[x, y, z]`; colors are `"#RRGGBB"` or `"#RRGGBBAA"`.
 - [ ] The pack page says which SuperDecor version it needs.
