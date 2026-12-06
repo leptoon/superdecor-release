@@ -135,9 +135,8 @@ before. Everything is in the [pack format reference](MANIFEST_FORMAT.md); this i
   shows the prompt in the player's language, so you write no prompt text.
 - **Day state.** Parts named `state.<n>` change with the game day, like the doors of an advent calendar.
 - **Light strings.** A style says what a string looks like (bulbs on a wire, garland or icicles); a kit
-  item says which style it lays and how long the string can be. Players lay it as a drape or a spiral, or a
-  roofline kit outlines the whole store.
-- **Surfaces.** An item can hang on a wall, hang from the ceiling, or stand on a table top.
+  item says which style it lays and how long the string can be. Players lay it as a drape or a spiral.
+- **Surfaces.** An item can hang on a wall, hang from the ceiling, or stand on a table top (or the floor).
 - **Shop variants.** Items of one pack with the same `shop.variantGroup` show as one card in the Shop.
 - **Glass, water, ice and flame.** Materials with these names (or the settings in the reference) get
   SuperDecor's own shaders.
