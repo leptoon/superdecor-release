@@ -1216,7 +1216,7 @@ Each built string (every drape and spiral, and each icicle line) has these caps.
 | Anchors the player sets (drape) | 64 |
 | Bulbs, icicle drop bulbs included | 2,048 (as a bulb group, section 18) |
 | Halos | One per kept bulb, so 2,048 |
-| Real lights from `lightsEvery` | 512 (as an item, section 18) |
+| Real lights from `lightsEvery` | 2,048, as many as the bulbs (as an item, section 18) |
 | Segments (`kind` `segments`) | 2,048 |
 
 When a string would exceed a cap, SuperDecor thins it evenly along its whole length and never cuts one end off:
@@ -1229,10 +1229,8 @@ When a string would exceed a cap, SuperDecor thins it evenly along its whole len
 - **Icicle drops.** Over the cap, the drop spacing becomes the smallest value of at least `dropSpacing` × B / C (B the
   bulbs asked for) at which the line has C bulbs or fewer. Drop lengths and the bulbs on each drop do not change; the
   drops spread evenly over the whole edge.
-- **Real lights.** With N = `lightsEvery` and n kept bulbs, the string asks for ceil(n / N) lights (section 7). Over the
-  cap M = 512, the step becomes N' = ceil(n / M), and light k sits at bulb k × N' + floor(N' / 2) (the last bulb if that
-  is past the end). Each light still takes its bulb's level and color. On a multicolor string, keep in mind that N'
-  is not chosen to avoid a multiple of the number of colors.
+- **Real lights.** With N = `lightsEvery` and n kept bulbs, the string asks for ceil(n / N) lights (section 7). Their cap
+  is the bulb cap, so a string always gets every light it asks for, a light on every bulb (`lightsEvery: 1`) included.
 - **Segments.** Over the cap, the count is C and the stretch grows to L / (C × `segmentLength`), so the garland stays
   whole.
 - **Halos** follow the kept bulbs.
@@ -1324,7 +1322,7 @@ For Blender 5.3's glTF exporter:
 |---|---|
 | Bulb groups | 16 |
 | Bulbs per group | 2,048 |
-| Real lights (authored and generated) | 512 |
+| Real lights (authored and generated) | 2,048 |
 | Particle emitters | 4 |
 | Sound clips | 8 |
 | Interaction actions | 3 |
