@@ -8,14 +8,14 @@ SuperDecor lets you purchase and place decorative items throughout your store. T
 
 - **Static props:** signs, plants, carts, baskets, bins, and the like.
 - **Animated decor:** items that animate on their own, such as a wall clock, a pedestal fan, or a spinning sign. The motion plays automatically once the item is placed; no player setup is required.
-- **Interactive decor:** items you can use. A pack can give an item up to three actions: switch its lights, change its bulb pattern, play music, wind up a music box, shake a snow globe, or start a toy train. Code packs can go further: the first-party Showcase aquarium has fish that swim, rising bubbles, and an internal light you can toggle.
-- **Lit decor:** lamps, spotlights, light strings and trees with real lights and glowing bulbs. Bulbs can twinkle, chase or fade, and each item comes on when its pack says: always, at dusk when the street lamps come on, while the store is open, or by its own switch.
-- **Decor with sound and effects:** music, sounds that play when you place or use an item, and particles such as snow, smoke, sparkles and embers.
+- **Interactive decor:** items you can use. A pack can give an item up to three actions: switch its lights, change its bulb pattern, play music, wind up a music box, shake a snow globe, or start a toy train. SuperDecor adds the switch and the auto lights option to the menu of every lit item, Next song to an item with two or more songs, and Flip bulbs to a string kit with bulbs. Code packs can go further: the first-party Showcase aquarium has fish that swim, rising bubbles, and an internal light you can toggle.
+- **Lit decor:** lamps, spotlights, light strings and trees with real lights and glowing bulbs. Bulbs can twinkle, chase or fade. Any lit decor can be switched on or off at any time of day. Its auto lights switch it on by themselves at dusk (or while the store is open, as its pack sets), and its menu turns them on or off.
+- **Decor with sound and effects:** music, sounds that play when you place or use an item, and particles such as snow, smoke, sparkles and embers. Decor that plays music can change songs from its menu, decor with sounds can be muted, and a fire can be put out and lit again.
 - **Physics decor:** props with genuine physics that you can bump and roll around the store, like the example Orange Physics Ball. The framework holds them steady while you reposition them and restores their resting place when you reload.
 
 ## Buying decor: the SuperDecor Shop
 
-Expansion decor is purchased through the **SuperDecor Shop**, a browsing overlay you open from the in-game market computer. It presents every installed item, organized by category, with a detail panel for the current selection, and it adds your choices to the cart and checks out through the game's standard purchase flow. The Shop reads whatever packs you have installed, so newly added packs appear without any configuration. A scroll bar beside the list moves through long categories, and an item's detail panel starts with a few short lines on where it goes and what it does, such as when its lights come on or how long its string can be.
+Expansion decor is purchased through the **SuperDecor Shop**, a browsing overlay you open from the in-game market computer. It presents every installed item, organized by category, with a detail panel for the current selection, and it adds your choices to the cart and checks out through the game's standard purchase flow. The Shop reads whatever packs you have installed, so newly added packs appear without any configuration. A scroll bar beside the list moves through long categories, and an item's detail panel starts with a few short lines on where it goes and what it does, such as when its lights come on or how long its string can be. The category tabs wrap onto more rows when they do not fit. After 9 PM, when the game takes no more orders, the Shop says it is closed.
 
 By default, expansion decor is kept off the vanilla Furnitures page, so the Shop is its single, uncluttered home. If you would rather browse it alongside the stock furniture as well, set `Show Decor Only In SuperDecor Shop` to `false` in the `[SuperDecor Shop]` section of the config file.
 
@@ -61,16 +61,16 @@ Light-string kits have their own keys while you lay a string; see [Light strings
 
 ## Using decor items
 
-Aim at a placed item that has actions, with empty hands, and a line under the game's own hint says what `E` does, for example `[E] Shake   Hold [E] More options`. Items whose lights follow a schedule add a note such as "Lights at dusk". The line is in your game language.
+Aim at a placed item with empty hands and tap `E`, or press `1`, `2` or `3`, to switch its lights, change its pattern, play music, wind it up, shake it or start it. Hold `E` for the item's menu of everything it can do, in your game language.
 
 - Tap `E` to run the item's first action.
-- Hold `E` to open the item's menu when it has two or more actions, then click an action or press its number. The X, a right click or `Esc` closes the menu; `Esc` also opens the game's pause menu. An item with only one action runs it when you let go.
+- Hold `E` to open the item's menu when it has two or more actions, then click an action or press its number (`1` to `9`). The X, a right click or `Esc` closes the menu; `Esc` also opens the game's pause menu. An item with only one action runs it when you let go.
 - The number keys `1`, `2` and `3` run actions 1, 2 and 3. You can change the use key and these keys in the `[Decor Actions]` section of the config file.
 - The game's Use (the left mouse button) works as it does in the game: holding it picks the item up to move it.
 
 Actions don't run in Decor Edit Mode or Precision Mode, while you hold or place something, or while a menu, the computer or a text field is open. Actions have no gamepad button yet.
 
-Whether an item's lights are switched off and which pattern it shows are saved with your store.
+Whether an item's lights are on, its auto lights, its song, whether it is muted and which pattern it shows are saved with your store.
 
 ### The decor light timer
 
@@ -92,19 +92,20 @@ A light-string kit is bought and placed like any other decor. When you place it 
 | `Backspace` | Remove the last point. |
 | Scroll | Drape: more or less droop. Spiral: more or fewer turns. |
 | `N` | Switch between drape and spiral, when the kit offers both. |
+| `V` | Turn the bulbs the other way up, for a string with bulbs. |
 | Right-Click or `Enter` | Finish the string. |
 | `Esc` | Cancel. A new string is dropped and the kit stays where you put it. |
 | `Ctrl+Z`, `Ctrl+Y` | Undo and redo inside the tool. |
 
-A panel shows the next step, every key and how much string is left, for example "12.4 m of 30 m". Each kit covers a set length of string, 30 m unless its pack sets another (up to 200 m). The tool stops a point where the string runs out and shows the part it can't reach in red. Laid along the ground, a floor or a counter top, a string lies flat with its bulbs pointing up. A pack can give every bulb of a string its own small light, which throws a soft spot of the bulb's color on the wall behind it. The kit item is the string's handle. Pick it up in Decor Edit Mode and put it down again to reopen its string in the tool. Box it up, sell it or trash it, and the string goes with it. In Decor Edit Mode with empty hands, `Ctrl+Z` and `Ctrl+Y` undo and redo a whole string.
+A panel shows the next step, every key and how much string is left, for example "12.4 m of 30 m". Each kit covers a set length of string, 30 m unless its pack sets another (up to 200 m). The tool stops a point where the string runs out and shows the part it can't reach in red. Laid along the ground, a floor or a counter top, a string lies flat with its bulbs pointing up. Flip bulbs in the kit's menu turns the bulbs of a string already laid the other way up; the parts lying on the ground keep their bulbs up. A pack can give every bulb of a string its own small light, which throws a soft spot of the bulb's color on the wall behind it. The kit item is the string's handle. Pick it up in Decor Edit Mode and put it down again to reopen its string in the tool. Box it up, sell it or trash it, and the string goes with it. In Decor Edit Mode with empty hands, `Ctrl+Z` and `Ctrl+Y` undo and redo a whole string.
 
 ## Walls, ceilings and tables
 
-Decor made for a wall hangs on walls, ceiling decor hangs from the ceiling, and table decor stands on the floor or on table, shelf and counter tops. Each kind places only where it fits: aim somewhere else and its outline turns red, with a line under the crosshair saying where it goes. Everything else stands on the floor as before.
+Decor made for a wall hangs on walls, ceiling decor hangs from the ceiling, and table decor stands on the floor or on table, shelf and counter tops. Each kind places only where it fits: aim somewhere else and its outline turns red, with a line under the crosshair saying where it goes. Everything else stands on the floor as before. Wall decor also goes on the store's windows, from outside or inside: it sits on the glass and can always be picked up and used again.
 
 ## Variants in the Shop
 
-Items that come in several versions, such as colours or sizes, show as one card in the SuperDecor Shop with the number of options in its corner. Pick a version in the detail panel, then add it to the cart.
+Items that come in several versions, such as colors or sizes, show as one card in the SuperDecor Shop with the number of options in its corner. Pick a version in the detail panel, then add it to the cart.
 
 ## Expansion packs
 
@@ -116,4 +117,6 @@ To create your own, see [Creating packs](CREATING_PACKS.md) (no code) and [Code 
 
 ## Save compatibility
 
-Each decor item carries a permanent in-game ID derived from its pack and item names, so the decor you place persists across reinstalls and game updates. What SuperDecor adds on top of the game's own furniture data (light strings, switched-off lights, patterns, the timer in charge, an advent calendar's day) is kept in its own file next to the game's save. See [Save-safe naming](API_REFERENCE.md#deterministic-ids) in the API reference for the details that matter to pack authors.
+Each decor item carries a permanent in-game ID derived from its pack and item names, so the decor you place persists across reinstalls and game updates. What SuperDecor adds on top of the game's own furniture data (light strings, each item's switch and auto lights, patterns, songs, mute, the timer in charge, an advent calendar's day) is kept in its own file next to the game's save. See [Save-safe naming](API_REFERENCE.md#deterministic-ids) in the API reference for the details that matter to pack authors.
+
+SuperDecor saves your decor after the game's own furniture, so if you remove SuperDecor the game still loads all of your other furniture. Save once with 2.4.0 before you remove it. Your placed decor stays in the save and comes back when you put SuperDecor back. To remove the mod for good, box up or sell your decor first.

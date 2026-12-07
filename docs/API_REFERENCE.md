@@ -163,7 +163,7 @@ instead of taking the default above:
 | Field | Type | Default |
 |---|---|---|
 | `materialName` | string | empty: when set, the override applies to every material with that name instead of `materialIndex` |
-| `emissiveColor` | `"#RRGGBB"` | the material's own glow colour |
+| `emissiveColor` | `"#RRGGBB"` | the material's own glow color |
 | `emissiveTexture` | string | none |
 | `emissiveStrength` | number (0 to 100) | the material's own |
 
@@ -384,6 +384,7 @@ described field by field in the [pack format reference](MANIFEST_FORMAT.md).
 | `SoundClips` | `DecorSoundClip[]` | empty | `sounds.clips` |
 | `AmbientSound` | `string` | `""` | `sounds.ambient` |
 | `AmbientWhen` | `string` | `"always"` | `sounds.ambientWhen` |
+| `Songs` | `DecorSong[]` | empty | `songs` |
 | `Actions` | `DecorInteractionAction[]` | empty | `interaction.actions` |
 | `Master` | `DecorMasterSettings` | `null` | `master` |
 | `DayState` | `DecorDayStateSettings` | `null` | `dayState` |
@@ -396,6 +397,11 @@ described field by field in the [pack format reference](MANIFEST_FORMAT.md).
 `PlaySounds` decides whether the item's sounds play at all. A code pack that wants sound sets it to `true`;
 a pack built against 2.3.x never sets it, so its items stay silent, as they were. The data-pack loader sets
 it on every format 2 item.
+
+`DecorLightSettings` gains `HideWhenOff` (`lights.hideWhenOff`: node names drawn only while the lights are on, at
+most 16). `DecorSong` has `Sound` (a clip name of the item, or a file path) and `Cues` (a light show's cue file for
+this song). The new action names are `toggleAutoLights`, `toggleFire`, `toggleMute`, `nextSong` and `flipBulbs`,
+constants in `DecorInteractionActions`.
 
 `MaterialOverride` gains `MaterialName`, `EmissiveColor`, `EmissiveTexture` and `EmissiveStrength`, the
 fields of the table under [MaterialOverride](#materialoverride).
