@@ -10,14 +10,14 @@ Both produce the **same** items with the **same** permanent IDs, so a pack can m
 code pack later without changing any item ID and without breaking players' saves.
 
 - **Framework:** `com.leptoon.superdecor` (`SuperDecor.dll`).
-- **API version:** `2.3.0`.
+- **API version:** `2.4.0`.
 - **Game:** Supermarket Simulator 9.6.0.0+ (Unity 6, IL2CPP), with Tobey's BepInEx Pack 0.10.0+.
 
 ---
 
 ## Manifest schema
 
-A data pack is a folder, shipped as a `.zip`, under `BepInEx/plugins/SuperDecor/Packs/<packId>/`:
+A data pack is a folder under `BepInEx/plugins/SuperDecor/Packs/<packId>/`, shipped as a `.zip` that players extract into that folder:
 
 ```
 com.yourname.yourpack/
@@ -27,7 +27,12 @@ com.yourname.yourpack/
   sounds/place.ogg              optional
 ```
 
-The loader reads both extracted `<packId>/` folders and `<packId>.zip` archives.
+The loader reads pack folders only (from SuperDecor 2.4.0); a `.zip` in `Packs/` is not read.
+
+This section covers format 1, which every SuperDecor 2.x reads. SuperDecor 2.4.0 adds format 2
+(`"formatVersion": 2`): real lights, bulb groups with patterns, light shows, particles, sounds, actions the
+player can run, day state, wall, ceiling and table placement, light strings and Shop variants. Those fields
+are in the [pack format reference](MANIFEST_FORMAT.md), which is also the full reference for format 1.
 
 ### Full example
 
@@ -73,13 +78,15 @@ The loader reads both extracted `<packId>/` folders and `<packId>.zip` archives.
 - Vectors are `[x, y, z]` arrays.
 - Colors are `"#RRGGBBAA"` hex strings.
 - Paths (`model`, `icon`, `sounds.*`) are relative to the pack folder, with forward slashes.
-- Unknown fields are ignored. Omitted optional fields take their default.
+- Unknown fields are ignored. In a format 2 manifest, SuperDecor 2.4.0 names them in one log warning, to catch
+  typos. Omitted optional fields take their default.
 
 ### Pack fields
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `formatVersion` | int | yes | must be `1` |
+| `formatVersion` | int | yes | `1` for the fields on this page; `2` for the 2.4.0 fields ([pack format reference](MANIFEST_FORMAT.md)) |
+| `minSuperDecorVersion` | string | no | format 2 only: the oldest SuperDecor the pack works with; absent means `"2.4.0"` |
 | `packId` | string | yes | reverse-domain; **permanent**, feeds the ID |
 | `packName` | string | yes | display name |
 | `version` | string | yes | bump per release |
@@ -108,14 +115,15 @@ The loader reads both extracted `<packId>/` folders and `<packId>.zip` archives.
 | `scaling.allowed` | bool | `true` | whether the item can be resized in Precision Mode |
 | `interaction.isInteractable` | bool | `true` | parsed; the built-in move/rotate/height interaction applies to all decor today |
 | `interaction.text` | string | `"Move"` | parsed; see note above |
-| `lighting.castShadows` / `.receiveShadows` | bool | `true` / `true` | shadow flags |
-| `sounds.placement` / `.interaction` | string | empty | file paths; parsed now, in-game playback is planned |
+| `lighting.castShadows` / `.receiveShadows` | bool | `true` / `true` | shadow flags (`receiveShadows` works from 2.4.0) |
+| `sounds.placement` / `.interaction` | string | empty | file paths; played from SuperDecor 2.4.0 in a format 2 pack. A format 1 pack's sounds stay silent |
 | `materialOverrides` | object[] | `[]` | optional tints or variants; see [MaterialOverride](#materialoverride) |
 | `animation` | object | off | runtime glTF animation; see [Animation](#animation) |
 
 > **Collision is automatic.** The framework builds a collider from your model's geometry, with the
 > visual scale baked in, so players cannot walk through your item. You only set `collision.mode` if you
-> want a different shape. Beginners can ignore the collision, scaling, and clipping fields entirely.
+> want a different shape: an arch the player walks through needs `"meshExact"`, because the default
+> convex collider fills its opening. Beginners can ignore the collision, scaling, and clipping fields entirely.
 
 ### Animation
 
@@ -148,6 +156,16 @@ Optional. A `.glb` already carries its PBR materials, so use overrides only for 
 | `smoothness` | number (0 to 1) | `0.5` |
 | `normalMap` | string | empty |
 | `normalStrength` | number | `1` |
+
+Format 2 (SuperDecor 2.4.0) adds four fields, and a field left out keeps the `.glb` material's own value
+instead of taking the default above:
+
+| Field | Type | Default |
+|---|---|---|
+| `materialName` | string | empty: when set, the override applies to every material with that name instead of `materialIndex` |
+| `emissiveColor` | `"#RRGGBB"` | the material's own glow colour |
+| `emissiveTexture` | string | none |
+| `emissiveStrength` | number (0 to 100) | the material's own |
 
 ---
 
@@ -188,7 +206,7 @@ without a major version bump. For a full walkthrough, see [Code packs](CODE_PACK
 ### Constants
 
 ```csharp
-DecorExpansionAPI.API_VERSION    // "2.3.0"
+DecorExpansionAPI.API_VERSION    // "2.4.0"
 DecorExpansionAPI.BASE_MOD_GUID  // "com.leptoon.superdecor"  (your [BepInDependency] target)
 ```
 
@@ -258,6 +276,28 @@ event Action<UnityEngine.GameObject, int> ItemSpawned;
 void RegisterItemBehavior<T>(int furnitureId) where T : UnityEngine.MonoBehaviour
 ```
 
+### Added in 2.4.0
+
+```csharp
+// The API version of the SuperDecor that is installed. API_VERSION is a constant, so your pack sees the
+// value it was compiled against; call this to know what is running. Works in disabled mode too.
+string GetApiVersion()
+
+// Registers a light-string style for your pack (the stringStyles of the pack format reference, section 14).
+// A kit item names it in DecorItemData.StringKit.Style. Returns false when the pack is not registered, the
+// style is null, its id is empty or already used in the pack, or the framework is disabled.
+bool RegisterStringStyle(string packId, DecorStringStyle style)
+
+DecorStringStyle GetStringStyle(string packId, string styleId)   // a copy; null when unknown
+List<DecorStringStyle> GetPackStringStyles(string packId)        // copies, in registration order
+```
+
+A pack that uses 2.4.0 members needs SuperDecor 2.4.0: check `GetApiVersion()` before you set them, or say
+so on your pack's page. `GetApiVersion()` is new in 2.4.0 too: on an older SuperDecor the method does not exist, and
+the call fails with `MissingMethodException` when .NET compiles the method that contains it. If your pack also
+supports older versions, make the call from a small method of its own, catch that exception there and treat it as
+"older than 2.4.0".
+
 ### Disabled mode
 
 If the framework detects an incompatible game (or its core is missing), it runs in a safe disabled mode
@@ -315,8 +355,8 @@ public class DecorItemData
     // Interaction, audio, lighting
     public bool   IsInteractable { get; set; }      // = true
     public string InteractionText { get; set; }     // = "Move"
-    public string PlacementSound { get; set; }      // file path (parsed; playback planned)
-    public string InteractionSound { get; set; }    // file path (parsed; playback planned)
+    public string PlacementSound { get; set; }      // file path, or the Name of a SoundClip (2.4.0)
+    public string InteractionSound { get; set; }    // file path, or the Name of a SoundClip (2.4.0)
     public bool   CastShadows { get; set; }         // = true
     public bool   ReceiveShadows { get; set; }      // = true
 
@@ -328,6 +368,37 @@ public class DecorItemData
     public DecorItemData Clone();   // deep copy
 }
 ```
+
+Properties added in 2.4.0. Each one defaults to "feature off", so a pack built against 2.3.x behaves
+exactly as before. The types are in `SuperDecor.Api`, and each mirrors the manifest block named here,
+described field by field in the [pack format reference](MANIFEST_FORMAT.md).
+
+| Property | Type | Default | Manifest (format 2) |
+|---|---|---|---|
+| `PlacementSurface` | `DecorPlacementSurface` | `Floor` | `placement.surface` |
+| `Lights` | `DecorLightSettings` | schedule `always`, priority 50, no shadows | `lights` |
+| `BulbGroups` | `DecorBulbGroup[]` | empty | `bulbGroups` |
+| `Show` | `DecorShowSettings` | `null` | `show` |
+| `ShowChannel` | `string` | `"default"` | `showChannel` |
+| `Particles` | `DecorParticleEmitter[]` | empty | `particles` |
+| `SoundClips` | `DecorSoundClip[]` | empty | `sounds.clips` |
+| `AmbientSound` | `string` | `""` | `sounds.ambient` |
+| `AmbientWhen` | `string` | `"always"` | `sounds.ambientWhen` |
+| `Actions` | `DecorInteractionAction[]` | empty | `interaction.actions` |
+| `Master` | `DecorMasterSettings` | `null` | `master` |
+| `DayState` | `DecorDayStateSettings` | `null` | `dayState` |
+| `StringKit` | `DecorStringKit` | `null` | `string` |
+| `SpiralBounds` | `DecorSpiralBounds` | `null` | `spiralBounds` |
+| `VariantGroup` | `string` | `""` | `shop.variantGroup` |
+| `VariantLabel` | `string` | `""` (the display name) | `shop.variantLabel` |
+| `PlaySounds` | `bool` | `false` | none |
+
+`PlaySounds` decides whether the item's sounds play at all. A code pack that wants sound sets it to `true`;
+a pack built against 2.3.x never sets it, so its items stay silent, as they were. The data-pack loader sets
+it on every format 2 item.
+
+`MaterialOverride` gains `MaterialName`, `EmissiveColor`, `EmissiveTexture` and `EmissiveStrength`, the
+fields of the table under [MaterialOverride](#materialoverride).
 
 ### MeshAnimationData
 
@@ -401,6 +472,7 @@ generator does this for you through its small, medium, and large presets.
 
 - **Automatic pricing.** Sell price is always 50% of the purchase price. Delivery behavior comes from the
   chosen base reference.
-- **Placement is tag-based** through `placement.tags`.
+- **Placement is tag-based** through `placement.tags`. From 2.4.0, `placement.surface` (format 2) picks
+  walls, ceilings or table tops instead of the floor.
 - **A missing model is not fatal.** If a model does not resolve, the item shows with a box-collider
   placeholder and is still purchasable and placeable.

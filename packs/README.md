@@ -2,7 +2,7 @@
 
 This folder tracks decor packs published for SuperDecor.
 
-A **data pack** is a single `<packId>.zip` (a `manifest.json` plus `models/*.glb` plus `icons/*.png`) that drops into `<game>/BepInEx/plugins/SuperDecor/Packs/`. Build one with no code using the **[Expansion Pack Generator](https://leptoon.github.io/superdecor-release/)**.
+A **data pack** is a folder (a `manifest.json` plus `models/*.glb` plus `icons/*.png`) in `<game>/BepInEx/plugins/SuperDecor/Packs/<packId>/`, shared as a `<packId>.zip` that players extract there. Build one with no code using the **[Expansion Pack Generator](https://leptoon.github.io/superdecor-release/)**.
 
 To make a pack, see [Creating packs](../docs/CREATING_PACKS.md) (no code) or [Code packs](../docs/CODE_PACKS.md) (custom C#). The manifest schema and C# API are in the [API reference](../docs/API_REFERENCE.md).
 
