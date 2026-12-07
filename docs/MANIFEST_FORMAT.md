@@ -554,13 +554,14 @@ Cookies:
 
 ### The light manager
 
-Lights are managed for frame time, like the game's street lamps: lights near the camera stay on, farther ones fade out
-by distance, and shadows go only to the nearest few. The distances, the number of lights on at once and the number of
-shadowed lights are SuperDecor settings (`[Decor Lights]` in the config), not pack fields. Defaults, set by three light
-studies: the manager picks at most 256 lights to be on, 4 of them with shadows, lights off beyond 80 m, fading from
-60 m, shadows within 17 m. The number of lights on has no upper limit: a player whose machine keeps up can raise it as
-far as they like. When a nearer light comes into the picked set, it fades in over about six frames while the
-light it replaces fades out by as much, so the number of lights on stays at the limit and nothing pops. A light keeps
+Lights are managed for frame time, like the game's street lamps: farther lights fade out by distance, and shadows go
+only to the nearest few. The distances, the number of lights on at once and the number of shadowed lights are
+SuperDecor settings (`[Decor Lights]` in the config), not pack fields. Defaults: every light within 80 m is on (Max
+Active Lights 100000, so the count never cuts in and no light pops on as the player walks closer), 4 of them with
+shadows, lights fading from 60 m and off beyond 80 m, shadows within 17 m. A player whose machine does not keep up
+can set a limit, with no upper bound, or place fewer lights; 0 turns decor lights off. Under a limit the manager picks
+the highest priority, then the nearest: when a nearer light comes into the picked set, it fades in over about six
+frames while the light it replaces fades out by as much, so the number of lights on stays at the limit. A light keeps
 its shadow a little beyond the shadow distance once it has one (to about 19 m), so shadows do not flicker at the edge.
 The pack must still look right with 64 lights picked, the value to suggest for slower machines.
 
