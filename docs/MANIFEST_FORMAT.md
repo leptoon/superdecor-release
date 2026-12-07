@@ -939,7 +939,7 @@ fixed list and packs do not write prompt text.
 |---|---|---|---|
 | `action` | string | required | From the list below |
 | `clip` | string | `"action"` for `windUp`, `shake`, `toggleRun` | Animation clip to play |
-| `sound` | string | `""` | Clip name (or file path) to play; for `toggleMusic` the music |
+| `sound` | string | `""` | Clip name (or file path) to play; for `toggleMusic` the music. Empty: the item's `sounds.interaction` |
 | `particles` | string | `""` | Particle `id` to burst (`shake`) |
 | `group` | string | all groups | Bulb group for `nextPattern` |
 
@@ -949,10 +949,10 @@ fixed list and packs do not write prompt text.
 |---|---|---|
 | `toggleLights` | Switch lights | Turns the item's lights, bulbs and halos off or back on, at any time of day (section 6, "Auto lights and the switch"). Saved with the item |
 | `nextPattern` | Change pattern | Steps each group (or `group`) to the next entry of its `patterns`. On a string kit it steps the built string through its style's `patterns` (its group is `string`). Saved with the item |
-| `toggleMusic` | Play / stop music | Starts or stops `sound`; on a show controller, the show. The music follows its clip's `loop`: with `true` it repeats until the next press stops it; with `false` it plays once, and the next press starts it again |
+| `toggleMusic` | Play / stop music | Starts or stops `sound` (empty: the item's `sounds.interaction`, or its song when it has `songs`); on a show controller, the show. The music follows its clip's `loop`: with `true` it repeats until the next press stops it; with `false` it plays once, and the next press starts it again |
 | `windUp` | Wind up | Plays `clip` once and `sound` once, together (a music box). A press while its clip or its sound still plays does nothing: it runs until it winds down (also when `toggleMusic` plays the same sound) |
 | `shake` | Shake | Plays `clip` once and fires the `particles` burst (a snow globe) |
-| `toggleRun` | Start / stop | Starts or stops `clip` looping, with `sound` looping and `running` particles (a toy train). The sound loops while the item runs, whatever its clip's `loop` |
+| `toggleRun` | Start / stop | Starts or stops `clip` looping, with `sound` looping (empty: the item's `sounds.interaction`) and `running` particles (a toy train). The sound loops while the item runs, whatever its clip's `loop`, and stops with it |
 | `masterLights` | Switch all decor lights | Turns the master switch for all decor lights that follow it. Saved with the store |
 | `toggleAutoLights` | Auto lights at night: On / Off ("while open" and "at night when open" for `storeOpen` and `duskWhileOpen`) | Turns the item's auto lights on or off (section 6). Saved with the item |
 | `toggleFire` | Extinguish / Light fire | `toggleLights` with a fire's prompts. List the flame cards in `lights.hideWhenOff` (section 6) |
