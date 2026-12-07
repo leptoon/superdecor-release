@@ -293,7 +293,10 @@ List<DecorStringStyle> GetPackStringStyles(string packId)        // copies, in r
 ```
 
 A pack that uses 2.4.0 members needs SuperDecor 2.4.0: check `GetApiVersion()` before you set them, or say
-so on your pack's page.
+so on your pack's page. `GetApiVersion()` is new in 2.4.0 too: on an older SuperDecor the method does not exist, and
+the call fails with `MissingMethodException` when .NET compiles the method that contains it. If your pack also
+supports older versions, make the call from a small method of its own, catch that exception there and treat it as
+"older than 2.4.0".
 
 ### Disabled mode
 
