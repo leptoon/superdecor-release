@@ -491,26 +491,45 @@ from a distance.
 
 | Field | Type | Default | Range | Notes |
 |---|---|---|---|---|
-| `lights.schedule` | string | `"always"` | see below | When the item's lights, bulbs and halos are on |
-| `lights.startOn` | bool | `true` | | The item's own switch when it is first placed (section 11, `toggleLights`) |
+| `lights.schedule` | string | `"always"` | see below | When the item's lights, bulbs and halos come on by themselves: its auto lights ("Auto lights and the switch" below) |
+| `lights.startOn` | bool | `true` | | The item's own switch when it is first placed with its auto lights off (section 11, `toggleLights`) |
 | `lights.followMaster` | bool | `true` | | Obeys the master switch for all decor lights (section 11) |
 | `lights.priority` | int | `50` | 0 to 100 | When too many lights are near, the lowest priority goes off first, then the farthest |
 | `lights.shadows` | bool | `false` | | May cast shadows. Only the nearest few lights that may cast shadows get them |
 | `lights.intensityScale` | float | `1.0` | 0 to 10 | Multiplies every light of the item |
 | `lights.defaultRange` | float | `4.0` | 0.1 to 20 | Range in meters for lights whose glTF has none |
 | `lights.nodes` | object[] | `[]` | | Settings for single lights, below |
+| `lights.hideWhenOff` | string[] | `[]` | at most 16 | Nodes of the model drawn only while the item's lights are on, with everything under them: flame cards on the flame shader (section 4), which no bulb group can dim. They stay their own parts of the model, out of the item's collider, as day-state parts do (section 12). A name the model does not have hides nothing |
 
 Schedules:
 
 | Value | On when |
 |---|---|
-| `always` | Always |
+| `always` | Always. Auto lights start off, so the item's switch decides |
 | `dusk` | The game's street lamps are on. The game switches them on at 7 PM game time and off when a new day starts *(decor lights with this schedule seen switching with the street lamps in game; the 7 PM switch is read from the game's code)* |
 | `storeOpen` | The store is open: follows the open sign. How it behaves in co-op is not confirmed yet |
 | `duskWhileOpen` | Both: dusk until closing |
-| `manual` | Only the item's switch decides (section 11) |
+| `manual` | Never by itself. Auto lights start off, so the item's switch decides (section 11) |
 
-With every schedule, the item's own switch (`toggleLights`) and the master switch can still turn the lights off.
+### Auto lights and the switch
+
+A schedule never holds an item's lights off: the player can switch every lit item on or off at any time of day. Each
+item is in one of two modes, which the player changes in the item's menu (section 11, `toggleAutoLights`):
+
+- **Auto lights on.** The schedule switches the lights (`dusk`: on with the street lamps, and so on). The item's switch
+  flips them until the schedule next changes: lights switched on in the afternoon stay on through the evening and go
+  off with the schedule in the morning; lights switched off at night come back on the next evening. Turning auto
+  lights on hands the lights to the schedule at once.
+- **Auto lights off.** Only the item's switch decides, day or night. Turning auto lights off keeps the lights as they
+  are.
+
+An item starts with auto lights on when its schedule is `dusk`, `storeOpen` or `duskWhileOpen`, and off when it is
+`always` or `manual`; with auto lights turned on, an `always` or `manual` item follows `dusk`. `lights.startOn` is the
+switch of an item placed with its auto lights off. The master switch still holds every item that follows it off.
+
+The mode and the switch are saved with the item. A switch made against the schedule is not saved: an item with auto
+lights comes back following its schedule. An item switched off in a save from before 2.4.0's auto lights comes back
+off, with its auto lights off.
 
 ### `lights.nodes[]` element
 
@@ -761,6 +780,10 @@ style's `id`, and its place for the radius is its first point.
 
 Follower item field: `showChannel` (string, default `"default"`).
 
+A controller with `songs` (section 10) plays the song it is on: the song's `sound` as the music and its `cues` as the
+cue file (a song without `cues` keeps `show.cues`). `nextSong` (section 11) puts the show on the next song and starts
+it from the beginning.
+
 ### Cue file
 
 ```json
@@ -872,7 +895,7 @@ view, 9 items ran and 18 waited over the budget, with 3,880 of the 4,000 particl
 | `sounds.interaction` | string | `""` | File path or a clip name; played when an action names no sound |
 | `sounds.clips` | object | `{}` | Clip name to a clip definition, below |
 | `sounds.ambient` | string | `""` | A clip name that loops while `ambientWhen` holds (the fireplace crackle). The ambient sound always loops, whatever its clip's `loop` |
-| `sounds.ambientWhen` | string | `"always"` | `always`, `lightsOn` (the item's lights are on: schedule, master switch and its own switch together), `running` |
+| `sounds.ambientWhen` | string | `"always"` | `always`, `lightsOn` (the item's lights are on: the master switch and its own lights, section 6), `running` |
 
 Clip definition:
 
@@ -887,6 +910,21 @@ Clip definition:
 | `node` | string | the item | | An `fx.` node the sound plays from |
 
 At most 8 clips per item and 16 decor sounds playing at once in the store, nearest first.
+
+### Item `songs[]` element
+
+An item that plays music can have several songs; the player steps through them with `nextSong` (section 11).
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| `sound` | string | required | A clip name in `sounds.clips` (or a file path). A song without one is dropped with a warning |
+| `cues` | string | `""` | On a light show controller, the cue file the show plays with this song (section 8) |
+
+- The item is always on one song. `toggleMusic` and `windUp` play it when their `sound` is empty or is one of the
+  songs; a light show controller plays it with its cue file.
+- Until the player picks another, the item is on the song its music action's `sound` (or `show.music`) names, else
+  the first. The song it is on is saved with the item.
+- An item with two or more songs gets `nextSong` in its menu. At most 8 songs per item.
 
 ---
 
@@ -909,13 +947,18 @@ fixed list and packs do not write prompt text.
 
 | Action | Prompt (English) | What it does |
 |---|---|---|
-| `toggleLights` | Switch lights | Turns the item's lights, bulbs and halos off or back on. Saved with the item |
+| `toggleLights` | Switch lights | Turns the item's lights, bulbs and halos off or back on, at any time of day (section 6, "Auto lights and the switch"). Saved with the item |
 | `nextPattern` | Change pattern | Steps each group (or `group`) to the next entry of its `patterns`. On a string kit it steps the built string through its style's `patterns` (its group is `string`). Saved with the item |
 | `toggleMusic` | Play / stop music | Starts or stops `sound`; on a show controller, the show. The music follows its clip's `loop`: with `true` it repeats until the next press stops it; with `false` it plays once, and the next press starts it again |
 | `windUp` | Wind up | Plays `clip` once and `sound` once, together (a music box). A press while its clip or its sound still plays does nothing: it runs until it winds down (also when `toggleMusic` plays the same sound) |
 | `shake` | Shake | Plays `clip` once and fires the `particles` burst (a snow globe) |
 | `toggleRun` | Start / stop | Starts or stops `clip` looping, with `sound` looping and `running` particles (a toy train). The sound loops while the item runs, whatever its clip's `loop` |
 | `masterLights` | Switch all decor lights | Turns the master switch for all decor lights that follow it. Saved with the store |
+| `toggleAutoLights` | Auto lights at night: On / Off ("while open" and "at night when open" for `storeOpen` and `duskWhileOpen`) | Turns the item's auto lights on or off (section 6). Saved with the item |
+| `toggleFire` | Extinguish / Light fire | `toggleLights` with a fire's prompts. List the flame cards in `lights.hideWhenOff` (section 6) |
+| `toggleMute` | Mute / Unmute | Silences every sound of the item; they play on silently, so unmuting picks them up where they are. Saved with the item |
+| `nextSong` | Next song | Steps the item to its next song (section 10, `songs`) and plays it: a music box winds up again, other music starts the new song, a light show starts it with its cue file. Saved with the item |
+| `flipBulbs` | Flip bulbs | On a light string kit whose style has bulbs: turns the built string's bulbs the other way up (section 14). Saved with the string |
 
 A clip an action or a day state plays wins over the idle clip (`animation.clip`) on every node property both of them
 move, while it plays and while it holds its pose afterward, so an idle loop does not undo a wind-up or an open door.
@@ -923,25 +966,33 @@ Between two such clips, the one playing wins, and of two holding their poses, th
 
 ### How the player runs an action
 
-An item lists up to three actions, numbered 1 to 3 in the order of `interaction.actions`. This scheme is frozen for
-2.4.0.
+An item lists up to three actions, numbered 1 to 3 in the order of `interaction.actions`. SuperDecor adds, after them,
+the actions for what the item has:
+
+- every item with lights (real lights, bulb groups, or a light string kit with bulbs), except a master timer:
+  `toggleLights` (unless the item lists `toggleLights` or `toggleFire`) and `toggleAutoLights`;
+- an item with two or more `songs`: `nextSong`;
+- a light string kit whose style has bulbs: `flipBulbs`.
+
+A pack may list any of them itself to choose its number. The menu numbers them all, up to nine. This scheme is frozen
+for 2.4.0.
 
 | Input | When | What it does |
 |---|---|---|
 | A tap of **E** (SuperDecor's `[Decor Actions] Use Key`) | Aiming at the item, hands empty | Runs action 1 |
 | Holding **E** (about a third of a second) | Aiming at the item, hands empty | Opens the item's menu when it has two or more actions; runs its only action otherwise |
-| **1**, **2**, **3** (the number keys above the letters, or the keypad in the menu) | Aiming at the item, hands empty, or in its menu | Runs action 1, 2 or 3. A number with no action does nothing |
+| **1**, **2**, **3** (the number keys above the letters) | Aiming at the item, hands empty | Runs action 1, 2 or 3. A number with no action does nothing |
+| **1** to **9** (the number keys or the keypad) | In the item's menu | Picks that action |
 | The game's **Use** (left click) | Aiming at the item | The game's own: holding it picks the item up to move it. SuperDecor runs nothing on it |
 
 - **The menu.** Holding E opens a small window in the middle of the screen: the item's name as its title, one button
-  per action with its number, a red X, and the line "Click an option or press its number". The player stands still and
+  per action with its number and, where it has one, its state ("Auto lights at night: On", "Extinguish"), a red X,
+  and the line "Click an option or press its number". The player stands still and
   the cursor shows while it is open. A click on a button or the action's number picks it; the X, a right click or Esc
   closes it, as do the pause menu, a save, or the item going away. Esc also opens the game's pause menu.
-- **The prompt.** While the player aims at an item that has actions, SuperDecor shows one line under the game's own aim
-  hint, in the player's language: the key and action 1, and with two or more actions the hold line, for example
-  `[E] Wind up   Hold [E] More options`. An item whose lights follow a schedule adds a note, such as "Lights at dusk",
-  and shows it even without actions. The game's own hold-to-carry hint (Move) stays as it is, so both show together.
-  The action names are the prompts in the table above; packs do not write prompt text.
+- **No prompt line.** SuperDecor shows no help line for E or for holding it. Under the aim it shows only why a wall,
+  ceiling or table item cannot be put down where it is aimed. The action names are the menu's labels in the table
+  above; packs do not write prompt text.
 - **Why these keys.** Left click is the game's Use: a hold of it carries the item, so it runs no decor action.
   E is the game's Open/Close key for a box in hand and its Next key with Q; SuperDecor
   reads it only with empty hands at decor, so a box in hand keeps the game's meaning. The number keys are bound neither
@@ -1072,7 +1123,7 @@ string in the tool.
 | `id` | string | required | | |
 | `kind` | string | `"bulbs"` | `bulbs`, `segments`, `icicle` | `segments`: a repeated mesh along the wire (garland, tinsel) |
 | `bulbModel` | string | required for `bulbs`, `icicle` | | One bulb `.glb`: origin at the socket where it meets the wire, the bulb body along Blender +Z, Blender +Y along the wire ("Axes" below). Each bulb color multiplies both the base color and the emissive color factor of every glowing material of the bulb model (a material whose emissive factor is not black, or that has an emissive texture); emissive strength and an emissive texture apply as usual, so a grayscale hot-core texture works. Build the glowing material white (base color and emissive factor 1, 1, 1) and each bulb shows its color as given, as colored glass by day and as glow at night; other materials (the socket) keep theirs. Halos and the lights that follow string bulbs take the resulting color, as in section 7. Lights, named nodes and animation inside it are ignored: the style's fields drive the glow, the real lights and the halos |
-| `bulbAim` | string | `"down"` | `down`, `up`, `alternate` | Which way bulbs point from the wire: `down` hangs them below it, `up` stands them above it, `alternate` gives bulb 0 down, bulb 1 up, and so on ("Axes" below) |
+| `bulbAim` | string | `"down"` | `down`, `up`, `alternate` | Which way bulbs point from the wire: `down` hangs them below it, `up` stands them above it, `alternate` gives bulb 0 down, bulb 1 up, and so on ("Axes" below). The player can turn a string's bulbs the other way up ("Flipping the bulbs" below) |
 | `bulbColors` | color[] | `["#FFD2A0FF"]` | 1 to 8 | Warm white by default |
 | `colorOrder` | string | `"repeat"` | `repeat`, `random` | `random` uses a fixed seed per string, so it looks the same after loading |
 | `spacing` | float | `0.30` | 0.05 to 2 | Meters between bulbs (C9 and C7 about 0.30, minis about 0.10). Not used by an `icicle` style, whose bulbs follow `icicle.dropSpacing` and `icicle.bulbSpacing` |
@@ -1104,6 +1155,11 @@ string in the tool.
 The kit item's own `model` is its look in the Shop and in its box. Its `lights` block (schedule, priority, shadows) and
 `showChannel` apply to the built string. A `nextPattern` action on the kit (section 11) steps the built string through
 its style's `patterns`; the choice is saved with the string.
+
+**Flipping the bulbs.** The player can turn a string's bulbs the other way up: the string tool's V key while building
+it (shown in the tool's panel for a style with bulbs), or the kit's `flipBulbs` (section 11) on a built string.
+`down` becomes `up` and the other way round, and `alternate` starts with bulb 0 up. The choice is saved with the
+string. Spans lying on the ground keep their bulbs up either way.
 
 ### Axes: bulbs and segments
 
@@ -1326,13 +1382,15 @@ For Blender 5.3's glTF exporter:
 | Real lights (authored and generated) | 2,048 |
 | Particle emitters | 4 |
 | Sound clips | 8 |
-| Interaction actions | 3 |
+| Interaction actions | 3 (the menu adds SuperDecor's own, section 11, up to 9) |
+| Songs | 8 |
+| `lights.hideWhenOff` nodes | 16 |
 | Day states | 31 |
 | Bulbs, halos, real lights and segments per built light string | Section 14, "Caps per string" |
 
 What happens over a limit, and who says so:
 
-- **Bulb groups, particle emitters, sound clips and actions** beyond the limit are dropped in list order, and every
+- **Bulb groups, particle emitters, sound clips, actions, songs and `hideWhenOff` nodes** beyond the limit are dropped in list order, and every
   number outside its range is clamped, when the item is registered (`DecorItemData.Validate`). From SuperDecor 2.4.0 the
   log names each one: one warning for the parts dropped over a limit, and one for each clamped value with the value
   written and the value used (a code pack's items as `[ExpansionAPI]` warnings that name the item and the field).

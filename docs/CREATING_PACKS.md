@@ -125,14 +125,19 @@ before. Everything is in the [pack format reference](MANIFEST_FORMAT.md); this i
 
 - **Lights.** Point and spot lights in your `.glb` become real lights in the game. In Blender, export with
   Lighting Mode set to Standard, so the brightness in the file is in candela. Keep string and small lights
-  at a range of 2 m or less, and ship them without shadows.
+  at a range of 2 m or less, and ship them without shadows. Parts of the model, such as flame cards, can be
+  drawn only while the lights are on.
 - **Bulbs.** A mesh named `bulbs.<group>` (for example `bulbs.tree`) is a group of bulbs that glow and can
   run a pattern: steady, twinkle, chase, fade and others. Groups can add soft halos and real lights.
 - **Particles.** An empty named `fx.<name>` marks where snow, smoke, sparkles or embers start.
 - **Sounds.** `.ogg` or `.wav` files for placing the item, using it, music and loops.
+- **Songs.** Up to 8 songs for an item that plays music. Players step through them with Next song in its
+  menu, and a light show can play each song with its own cue file.
 - **Actions.** Up to three things the player can do with the item, picked from a fixed list (switch lights,
-  change pattern, play or stop music, wind up, shake, start or stop, switch all decor lights). SuperDecor
-  shows the prompt in the player's language, so you write no prompt text.
+  change pattern, play or stop music, wind up, shake, start or stop, switch all decor lights, auto lights,
+  put out or light a fire, mute, next song, flip bulbs). SuperDecor shows them in the item's menu in the
+  player's language, so you write no prompt text. It adds the switch and auto lights to every lit item, Next
+  song to an item with two or more songs, and Flip bulbs to a string kit with bulbs.
 - **Day state.** Parts named `state.<n>` change with the game day, like the doors of an advent calendar.
 - **Light strings.** A style says what a string looks like (bulbs on a wire, garland or icicles); a kit
   item says which style it lays and how long the string can be. Players lay it as a drape or a spiral.

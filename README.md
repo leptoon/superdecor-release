@@ -86,7 +86,7 @@ Extract the pack's `.zip` into its own folder in `<game>/BepInEx/plugins/SuperDe
 Yes. Every item carries a stable ID derived from its pack and item names, so placements survive reinstalls and updates, provided a pack does not rename those two values.
 
 **What happens if I remove a pack or the mod?**
-Items from a removed pack stop loading, and placements of those specific items are dropped the next time you load. The rest of your store is unaffected. Before you remove the whole mod, box up or sell your placed decor: without SuperDecor the game can't load a decor item, and it stops loading the furniture saved after it.
+Items from a removed pack stop loading, and placements of those specific items are dropped the next time you load. The rest of your store is unaffected. SuperDecor saves your decor after the game's own furniture, so if you remove the whole mod the game still loads all of your other furniture. Save once with 2.4.0 before you remove it. Your placed decor stays in the save and comes back when you put SuperDecor back. To remove the mod for good, box up or sell your decor first.
 
 **Will a game update break it?**
 SuperDecor loads through BepInEx, and a large game update can break BepInEx mods until they are updated. If decor stops loading after an update, check the Nexus page for a new build.
@@ -127,7 +127,6 @@ This is a rough direction, not a promise, and it will change. I will keep this l
 
 - In format 1 packs, glass and water render as translucent rather than refractive. From 2.4.0, format 2 packs can use SuperDecor's own glass, water, ice and flame materials.
 - A format 1 pack's placement and interaction sounds stay silent. Sounds play from 2.4.0 in format 2 packs.
-- Removing SuperDecor while decor is still placed makes the game stop loading your furniture at the first decor item. Your save keeps that furniture, and it all comes back when you put SuperDecor back. To remove the mod for good, box up or sell your decor first.
 - Objects don't move with you as you WASD in precision mode
 - Some mods break the highlighting system
 
