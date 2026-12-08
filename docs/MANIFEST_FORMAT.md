@@ -203,7 +203,7 @@ These fields are valid in both formats and keep their meaning in format 2.
 | `transform.offset` | vector | `[0,0,0]` | Meters |
 | `transform.rotation` | vector | `[0,0,0]` | Degrees |
 | `placement.tags` | string[] | `["Floor","Ground"]` | Passed to the game's own placing tags. For walls, ceilings and tables use `placement.surface` (section 13) |
-| `placement.isWalkable` | bool | `false` | `true`: the player walks through the item and other decor can still stand on it, and shoppers and passers-by walk over it. With `collision.mode` `meshExact` it falls back to a convex collider. `false`: from SuperDecor 2.4.0 shoppers and passers-by walk around each part of the item that is solid between 0.15 m and 2 m above its base, at the item's placed size (so they walk through an arch's opening and under anything higher); a low, wide item, under 0.1 m tall and at least four times as wide or deep as it is tall, such as a rug, is walked over either way |
+| `placement.isWalkable` | bool | `false` | `true`: the player walks through the item, and shoppers and passers-by walk over it. Other decor stands on it only with `placement.carriesDecor` (section 13). With `collision.mode` `meshExact` it falls back to a convex collider. `false`: from SuperDecor 2.4.0 shoppers and passers-by walk around each part of the item that is solid between 0.15 m and 2 m above its base, at the item's placed size (so they walk through an arch's opening and under anything higher); a low, wide item, under 0.1 m tall and at least four times as wide or deep as it is tall, such as a rug, is walked over either way |
 | `placement.allowClipping` | bool | `false` | `false`: placing over another object is refused, with no red tint. `true`: always allowed |
 | `collision.mode` | string | `"convexMesh"` | `convexMesh`, `box` (best for thin items) or `meshExact`. For an item the player walks through, such as an arch, use `meshExact` (with `placement.isWalkable` `false`): a convex collider fills the opening |
 | `scaling.allowed` | bool | `true` | Whether Precision Mode may resize the item |
@@ -1075,11 +1075,12 @@ it open. Day-state parts are not part of the item's collider.
 
 ## 13. Placement surfaces
 
-### Item field
+### Item fields
 
 | Field | Type | Default | Values |
 |---|---|---|---|
 | `placement.surface` | string | `"floor"` | `floor`, `wall`, `ceiling`, `table` |
+| `placement.carriesDecor` | bool | `false` | `true`: other decor can be placed on the item ("Decor that carries decor" below) |
 
 `placement.tags` keeps its meaning (the game's own placing tags). Walls, ceilings and tables have their own field
 because the tags go straight into the game's placing code.
@@ -1094,13 +1095,32 @@ The exporter turns that into glTF's +Y up and +Z front, and SuperDecor handles t
 | `floor` | Bottom center | Front −Y | Floors and the ground outside, as today |
 | `wall` | Center of the back face, the side that touches the wall | Back is +Y, front −Y faces into the room, +Z up | Walls inside and outside; the back is laid flat on the wall and the player turns the item only around the wall's normal |
 | `ceiling` | The top attach point (hook or string top) | +Z toward the ceiling, the model hangs down, front −Y | Ceilings; the player turns it around the vertical |
-| `table` | Bottom center | Front −Y | Floors and the ground outside, and the upward-facing tops of tables, shelves, checkouts and other decor |
+| `table` | Bottom center | Front −Y | Floors and the ground outside, and the upward-facing tops of tables, shelves, checkouts and decor that carries decor |
 
 *(Inferred, not yet seen in the game: SuperDecor's loader mirrors glTF's Z axis, so the front ends up on the model's
 local −Z in the game, and wall placement takes the item's back as its local +Z.)* A table item goes on any surface that
 faces up within about 25 degrees of level: the floor, the storage floor and the ground outside as well as table, shelf
 and counter tops. A wall, a slope or a ceiling is refused. `transform.offset` and `transform.rotation` still apply
 after the surface rule.
+
+### Decor that carries decor
+
+With `placement.carriesDecor` `true`, a placed item is a surface for other decor, as the game's shelves and counters
+are: table and floor items stand on its tops, wall items hang on its sides and ceiling items hang under it, by the rules
+above (a table item needs a top within about 25 degrees of level). A fireplace takes candles on its mantel and
+stockings on its front; a display mat takes a tree. Without it, decor aimed at the item goes through to whatever is
+behind or below it, as in earlier versions, and that includes items with `placement.isWalkable`.
+
+- The item's collider (`collision.mode`) is the surface. The default `convexMesh` collider wraps the whole item, so
+  decor sits on its outside: across the top of a hollow and in front of a recess. `meshExact` follows the model, so
+  decor also goes on inner shelves; `box` gives the item's box.
+- What stands on an item stays where it was put: moving or removing the item does not move what was placed on it.
+- A light-string kit never carries decor: a kit that sets it keeps `false` and its pack logs a warning.
+- Resting on a carrier is not an overlap: the overlap check measures how deep the held item's box reaches into the
+  carrier's collider, and up to 2 cm passes, so the outline stays green and the game's own click places it. A wall item
+  stays upright, so on a leaning front it reaches in by half its height times the lean. Deeper is an overlap as against
+  any furniture: a tall item pushed into an upper shelf turns red.
+- A format 1 manifest ignores the field, with the format warning (section 1, policy 1).
 
 ---
 
