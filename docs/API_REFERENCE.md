@@ -109,7 +109,8 @@ are in the [pack format reference](MANIFEST_FORMAT.md), which is also the full r
 | `textures` | string[] | `[]` | loose textures; a `.glb` already embeds its own |
 | `transform.scale` / `.offset` / `.rotation` | vec3 | `[1,1,1]` / `[0,0,0]` / `[0,0,0]` | applied on top of the model; scale is baked into the collider so collision matches the visual |
 | `placement.tags` | string[] | `["Floor","Ground"]` | the surfaces the item can be placed on |
-| `placement.isWalkable` | bool | `false` | `true` makes the collider a trigger: the player walks through, but the placement raycast still hits it so items can stack on top |
+| `placement.isWalkable` | bool | `false` | `true` makes the collider a trigger: the player walks through it. Other decor lands on it only with `placement.carriesDecor` |
+| `placement.carriesDecor` | bool | `false` | format 2: `true` lets other decor be placed on the item: table and floor items stand on its tops, wall items hang on its sides and ceiling items hang under it |
 | `placement.allowClipping` | bool | `false` | `true` lets a placement commit while overlapping. Default `false` rejects an overlapping commit (there is no green/red placement tint, so strict is the safe default) |
 | `collision.mode` | string | `"convexMesh"` | `"convexMesh"` (solid, the default), `"box"` (an axis-aligned box sized to the mesh, best for thin or decal items), or `"meshExact"` (exact concave shape) |
 | `scaling.allowed` | bool | `true` | whether the item can be resized in Precision Mode |
@@ -376,6 +377,7 @@ described field by field in the [pack format reference](MANIFEST_FORMAT.md).
 | Property | Type | Default | Manifest (format 2) |
 |---|---|---|---|
 | `PlacementSurface` | `DecorPlacementSurface` | `Floor` | `placement.surface` |
+| `CarriesDecor` | `bool` | `false` | `placement.carriesDecor` |
 | `Lights` | `DecorLightSettings` | schedule `always`, priority 50, no shadows | `lights` |
 | `BulbGroups` | `DecorBulbGroup[]` | empty | `bulbGroups` |
 | `Show` | `DecorShowSettings` | `null` | `show` |
