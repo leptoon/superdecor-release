@@ -300,8 +300,8 @@ otherwise take the defaults below.
 | `flame` | `SuperDecor/Flame` | Candles, the fireplace | The emissive or base color texture as the flame; `extras.sdFlipbook` `[columns, rows, framesPerSecond]` for a flipbook (default one frame, moved by the shader) |
 
 Glass, water, ice and flame are see-through or glowing and are drawn after the solid scene. Opaque SuperDecor shaders
-write into the game's deferred lighting like the game's own materials *(observed: the game renders deferred on every
-quality level)*.
+write into the game's deferred lighting like the game's own materials. From game v1.7.4 the High quality level no longer
+uses deferred lighting by itself. SuperDecor 2.4.1 turns it back on while a store is loaded, so packs need no changes.
 
 ### `materialOverrides[]` element
 
