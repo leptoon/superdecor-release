@@ -6,7 +6,6 @@ A **data pack** is a folder (a `manifest.json` plus `models/*.glb` plus `icons/*
 
 To make a pack, see [Creating packs](../docs/CREATING_PACKS.md) (no code) or [Code packs](../docs/CODE_PACKS.md) (custom C#). The manifest schema and C# API are in the [API reference](../docs/API_REFERENCE.md).
 
-- **First-party packs** (by Leptoon) are published as `.zip` assets on the [Releases](https://github.com/leptoon/superdecor-release/releases) page. Their decor assets are All Rights Reserved; see the root [README](../README.md#license).
+- **First-party packs** (by Leptoon) are on Nexus Mods. Their decor assets are All Rights Reserved; see the root [README](../README.md#license).
+  - [SuperDecor Christmas Pack](https://www.nexusmods.com/supermarketsimulator/mods/1999): 120 Christmas themed decor items and real lights. Needs SuperDecor 2.4.0 or later.
 - **Community packs:** authors host their own; notable ones may be linked here.
-
-*No first-party packs are published yet; they will appear here and on the [Releases](https://github.com/leptoon/superdecor-release/releases) page as they are released.*

@@ -28,15 +28,15 @@ Placed decor behaves like any other furniture. On top of the game's placement, S
 The primary mode for adjusting items already placed in your store. While it is active:
 
 - Aim at a placed item and **Left-Click** to select it for editing, or to switch your selection to a different item.
-- Adjust its **height**, **anchor it to or release it from** the surface, and **rotate** it.
-- **Fine-nudge** the item along the surface with the arrow keys (and `Y` / `U` along the surface normal).
+- **Rotate** it, **anchor it to or release it from** the surface, and adjust its **height** while it is anchored.
+- **Right-Click** to put it down where it is, or press `C` to put it back in its box.
 - The item you are aiming at is outlined. Press **H** to cycle the outline between aimed, all, and off.
 
-Press **B** again with empty hands to leave Decor Edit Mode.
+Press **B** or right-click with empty hands to leave Decor Edit Mode.
 
 ### Precision Mode (press G)
 
-A sub-mode of Decor Edit Mode for exact placement. While editing an item, press **G** for on-screen **move, rotate, and scale gizmos** plus a numeric panel with **undo and redo** and snapping. The camera detaches for free navigation: **WASD** moves you across the floor, **Space** and **Z** ascend and descend (a creative-style fly, with no gravity), and **holding the middle mouse button** lets you look around freely with no screen-edge limit. Press **Esc** or right-click to return to Decor Edit Mode; an airborne exit settles gently back to the ground.
+A sub-mode of Decor Edit Mode for exact placement. While editing an item, press **G** for on-screen **move, rotate, and scale gizmos** plus a numeric panel with **undo and redo** and snapping. The arrow keys nudge the item along its surface, `Y` nudges it out and `U` nudges it in. The decor item under the mouse cursor is outlined: click it to edit that one next, and the item you were editing stays where it is. The camera detaches for free navigation: **WASD** moves you across the floor, **Space** and **Z** ascend and descend (a creative-style fly, with no gravity), and **holding the middle mouse button** lets you look around freely with no screen-edge limit. Press **Esc** or right-click to return to Decor Edit Mode; an airborne exit settles gently back to the ground.
 
 ### Keybinds
 
@@ -44,12 +44,18 @@ A sub-mode of Decor Edit Mode for exact placement. While editing an item, press 
 |---|---|---|
 | `B` | anytime | Toggle Decor Edit Mode. With an item held, the first press releases it in place; a second press (empty hands) closes the mode. |
 | Left-Click | Decor Edit Mode, empty hands | Select the item you are aiming at. |
+| Left-Click | item held | Put the item down. Aimed at another decor item, the same click selects that one. |
+| Left-Click | Precision Mode, cursor on another decor item | Edit that item next. |
 | `G` | editing an item | Toggle Precision Mode (gizmos and numeric panel). |
 | `H` | Decor Edit Mode | Cycle the outline: aimed, all, off. |
-| Arrow keys, `Y`, `U` | item held | Fine-nudge along the surface and its normal (hold a modifier for a coarser step). |
+| Arrow keys, `Y`, `U` | Precision Mode | Fine-nudge along the surface, out from it and into it (hold `Ctrl` for a coarser step). |
 | Scroll, `Q`, `E` | item held | Rotate (hold `Alt` to pitch, `Ctrl` for 45-degree steps). |
+| `Shift` with Scroll, `Q` or `E` | anchored item held | Raise or lower the item. |
+| `Backspace` | item held | Reset the item's rotation and height. |
 | `Tab` | item held | Anchor to, or release from, the surface. |
-| Right-Click | item held | Two-stage: anchor, then commit. In Precision Mode, the first right-click exits Precision Mode. |
+| Right-Click | item held | Put the item down where it is. In Precision Mode, the first right-click exits Precision Mode. |
+| Right-Click | Decor Edit Mode, empty hands | Leave Decor Edit Mode. |
+| `C` | item held | Put the item back in its box (the game's own key). |
 | `WASD`, `Space`, `Z`, MMB | Precision Mode | Free navigation: WASD moves, Space and Z fly up and down, hold the middle mouse button to look around. |
 | `Esc` | layered | Step back one layer at a time: Precision Mode, then Decor Edit Mode, then the game menu. |
 | `F4` | anytime | Show or hide the edit-mode info bar (returns to shown on restart). |
@@ -79,6 +85,8 @@ Some items are timers for all decor lights. While one is placed, the decor light
 ## Lights
 
 Decor lights are real lights: they light the floor, the walls and the shelves around them, and bulbs glow in their own colors by day and by night. SuperDecor keeps their cost down the way the game handles its street lamps: farther lights fade out, and only the nearest few cast shadows. Every light within 80 m is on by default, so nothing pops on as you walk closer. If your frame rate drops in a store full of lights, use fewer lights, or set `Max Active Lights` in the `[Decor Lights]` section of the config file (96 or 64 suit slower machines); SuperDecor then keeps the lights nearest to you on.
+
+On the High graphics setting, SuperDecor 2.4.1 uses the game's earlier lighting method while you play. This lets more lamps light your decor and can lower your frame rate. Your `Max Active Lights` setting still applies. If the game runs slowly or decor looks dark on High, try Medium.
 
 A light without shadows also shines through thin walls and floors, the same as the game's own lamps, so keep lit decor a little away from walls you don't want lit from behind.
 
@@ -119,4 +127,4 @@ To create your own, see [Creating packs](CREATING_PACKS.md) (no code) and [Code 
 
 Each decor item carries a permanent in-game ID derived from its pack and item names, so the decor you place persists across reinstalls and game updates. What SuperDecor adds on top of the game's own furniture data (light strings, each item's switch and auto lights, patterns, songs, mute, the timer in charge, an advent calendar's day) is kept in its own file next to the game's save. See [Save-safe naming](API_REFERENCE.md#deterministic-ids) in the API reference for the details that matter to pack authors.
 
-SuperDecor saves your decor after the game's own furniture, so if you remove SuperDecor the game still loads all of your other furniture. Save once with 2.4.0 before you remove it. Your placed decor stays in the save and comes back when you put SuperDecor back. To remove the mod for good, box up or sell your decor first.
+SuperDecor saves your decor after the game's own furniture, so if you remove SuperDecor the game still loads all of your other furniture. Save once with 2.4.0 or later before you remove it. Your placed decor stays in the save and comes back when you put SuperDecor back. To remove the mod for good, box up or sell your decor first.
